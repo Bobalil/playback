@@ -1,0 +1,2655 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="«Playback» — твоя жизнь в играх: годы, часы и игры, собранные в одну страницу." />
+    <title>Playback — твоя жизнь в играх</title>
+    <style>
+      :root {
+        --bg: #0c0b14;
+        --bg-soft: #14121f;
+        --card: #171426;
+        --card-2: #1e1a30;
+        --line: #2b2640;
+        --text: #f2eefb;
+        --muted: #a39bbd;
+        --dim: #6f6889;
+        --accent: #b487ff;
+        --accent-2: #5ee7c3;
+        --warm: #ffb86b;
+        --hot: #ff6b8b;
+        --ok: #5ee7c3;
+        --radius: 20px;
+        --shadow: 0 24px 60px -28px rgba(90, 40, 180, 0.55);
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 620px at 12% -8%, rgba(180, 135, 255, 0.22), transparent 62%),
+          radial-gradient(900px 560px at 96% 4%, rgba(94, 231, 195, 0.13), transparent 60%),
+          radial-gradient(700px 520px at 60% 110%, rgba(255, 107, 139, 0.1), transparent 65%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+      p {
+        margin: 0;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .shell {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(18px, 4vw, 44px) clamp(14px, 4vw, 34px) 90px;
+      }
+
+      /* ---------- Header ---------- */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: clamp(26px, 6vw, 60px);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        font-size: 1.05rem;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        background: conic-gradient(from 210deg, #b487ff, #5ee7c3, #ffb86b, #ff6b8b, #b487ff);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+      }
+      .brand-mark svg {
+        width: 18px;
+        height: 18px;
+      }
+      .brand small {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.02em;
+      }
+      .top-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .ghost-btn {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 15px;
+        font-size: 0.86rem;
+        color: var(--muted);
+        transition: 0.18s;
+      }
+      .ghost-btn:hover {
+        color: var(--text);
+        border-color: #463d68;
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      /* ---------- Hero / Input ---------- */
+      .hero {
+        max-width: 760px;
+        margin: 0 auto clamp(26px, 5vw, 44px);
+        text-align: center;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: rgba(180, 135, 255, 0.1);
+        border: 1px solid rgba(180, 135, 255, 0.26);
+        padding: 6px 13px;
+        border-radius: 999px;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 6.2vw, 3.6rem);
+        margin-bottom: 16px;
+      }
+      .hero h1 em {
+        font-style: normal;
+        background: linear-gradient(100deg, #b487ff 0%, #ff8fae 52%, #ffb86b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero p.lead {
+        color: var(--muted);
+        font-size: clamp(0.98rem, 2.4vw, 1.12rem);
+        max-width: 58ch;
+        margin: 0 auto;
+      }
+
+      .panel {
+        background: linear-gradient(180deg, rgba(32, 27, 50, 0.92), rgba(20, 17, 33, 0.92));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: clamp(18px, 3.4vw, 30px);
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 5px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        margin-bottom: 22px;
+        width: fit-content;
+        max-width: 100%;
+      }
+      .tab {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 9px 16px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: 0.18s;
+        white-space: nowrap;
+      }
+      .tab[aria-selected="true"] {
+        background: linear-gradient(180deg, #3a2f5c, #2b2344);
+        color: var(--text);
+        box-shadow: 0 6px 18px -10px rgba(180, 135, 255, 0.7);
+      }
+
+      .field {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .field-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 0.86rem;
+        color: var(--muted);
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+      }
+      .field-label b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .hint {
+        color: var(--dim);
+        font-size: 0.78rem;
+      }
+      .input-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      input[type="text"] {
+        flex: 1 1 260px;
+        min-width: 0;
+        background: #0f0d18;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 14px 16px;
+        font-size: 0.96rem;
+        transition: 0.18s;
+      }
+      input[type="text"]::placeholder {
+        color: #5d5675;
+      }
+      input[type="text"]:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(180, 135, 255, 0.16);
+      }
+      input[aria-invalid="true"] {
+        border-color: #ff6b8b;
+        box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.14);
+      }
+      .primary {
+        border: 0;
+        border-radius: 13px;
+        padding: 14px 24px;
+        font-weight: 700;
+        font-size: 0.96rem;
+        color: #170f2a;
+        background: linear-gradient(100deg, #c9a2ff, #8fe9d2);
+        transition: 0.18s;
+        white-space: nowrap;
+      }
+      .primary:hover {
+        filter: brightness(1.07);
+        transform: translateY(-1px);
+      }
+      .primary:active {
+        transform: translateY(0);
+      }
+      .msg {
+        margin-top: 12px;
+        font-size: 0.85rem;
+        color: var(--hot);
+        min-height: 1.2em;
+      }
+      .msg.ok {
+        color: var(--ok);
+      }
+      .note {
+        margin-top: 16px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        background: rgba(255, 184, 107, 0.08);
+        border: 1px solid rgba(255, 184, 107, 0.22);
+        color: #e6cfa9;
+        font-size: 0.83rem;
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+      }
+      .note svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+      }
+      .seed-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 14px;
+      }
+      .seed-row .hint {
+        flex: 1 1 200px;
+      }
+      .demo-btn {
+        background: transparent;
+        border: 1px dashed #4b4269;
+        color: var(--muted);
+        border-radius: 11px;
+        padding: 9px 14px;
+        font-size: 0.84rem;
+        transition: 0.18s;
+      }
+      .demo-btn:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+
+      /* manual entry */
+      .manual-head,
+      .manual-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) 100px 150px 42px;
+        gap: 8px;
+        align-items: center;
+      }
+      .manual-head {
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--dim);
+        padding: 0 4px 6px;
+      }
+      .manual-list {
+        display: grid;
+        gap: 8px;
+      }
+      .manual-row input {
+        flex: none;
+        width: 100%;
+        padding: 11px 12px;
+        font-size: 0.9rem;
+        border-radius: 11px;
+      }
+      .row-del {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--dim);
+        font-size: 1.05rem;
+        line-height: 1;
+      }
+      .row-del:hover {
+        color: var(--hot);
+        border-color: rgba(255, 107, 139, 0.5);
+      }
+      .manual-foot {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .totals {
+        margin-left: auto;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .totals b {
+        color: var(--text);
+      }
+
+      /* ---------- Building ---------- */
+      .building {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        text-align: center;
+        gap: 22px;
+        background: rgba(10, 9, 17, 0.95);
+        backdrop-filter: blur(8px);
+      }
+      .building.leaving {
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      .ring {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 3px solid #2b2640;
+        border-top-color: var(--accent);
+        border-right-color: var(--accent-2);
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .build-text {
+        color: var(--muted);
+        font-size: 0.95rem;
+        min-height: 1.4em;
+      }
+
+      /* ---------- Story ---------- */
+      .story-head {
+        display: flex;
+        gap: 18px;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+      }
+      .who {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        min-width: 0;
+      }
+      .avatar {
+        width: 58px;
+        height: 58px;
+        flex: none;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 1.35rem;
+        color: #150f26;
+        background: linear-gradient(140deg, #c9a2ff, #5ee7c3);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+      }
+      .who h2 {
+        font-size: clamp(1.35rem, 4vw, 2rem);
+      }
+      .who .meta {
+        color: var(--muted);
+        font-size: 0.84rem;
+        margin-top: 4px;
+      }
+      .chips {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        font-size: 0.76rem;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 11px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .chip.demo {
+        color: #ffd6a1;
+        border-color: rgba(255, 184, 107, 0.34);
+        background: rgba(255, 184, 107, 0.08);
+      }
+      .chip.manual {
+        color: #a9efdd;
+        border-color: rgba(94, 231, 195, 0.3);
+        background: rgba(94, 231, 195, 0.07);
+      }
+
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: linear-gradient(165deg, var(--card-2), var(--card));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: clamp(18px, 2.6vw, 26px);
+        position: relative;
+        overflow: hidden;
+      }
+      .card.hero-card {
+        grid-column: span 6;
+        background:
+          radial-gradient(600px 240px at 100% 0%, rgba(180, 135, 255, 0.26), transparent 60%),
+          radial-gradient(500px 220px at 0% 110%, rgba(255, 184, 107, 0.16), transparent 60%),
+          linear-gradient(160deg, #241e3c, #15121f);
+      }
+      .card.span2 {
+        grid-column: span 2;
+      }
+      .card.span3 {
+        grid-column: span 3;
+      }
+      .card.span4 {
+        grid-column: span 4;
+      }
+      .card.span6 {
+        grid-column: span 6;
+      }
+      .kicker-chip {
+        display: inline-block;
+        font-size: 0.66rem;
+        padding: 3px 9px;
+        border-radius: 999px;
+        vertical-align: middle;
+        whitespace: normal;
+      }
+      .card-kicker {
+        font-size: 0.72rem;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin-bottom: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .card h3 {
+        font-size: clamp(1.05rem, 2.6vw, 1.22rem);
+        margin-bottom: 10px;
+        line-height: 1.25;
+      }
+      .card p.body-text {
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+
+      .big-stat {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .big-stat .num {
+        font-size: clamp(2.6rem, 9vw, 4.6rem);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+        background: linear-gradient(120deg, #ffffff, #cdb6ff 60%, #8fe9d2);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .big-stat .unit {
+        color: var(--muted);
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .headline {
+        font-size: clamp(1.15rem, 3.4vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.28;
+        letter-spacing: -0.015em;
+        margin: 18px 0 20px;
+        max-width: 26ch;
+      }
+      .headline b {
+        color: #e7d8ff;
+      }
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        padding-top: 18px;
+      }
+      .metric .v {
+        font-size: clamp(1.25rem, 3vw, 1.6rem);
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+      .metric .l {
+        font-size: 0.78rem;
+        color: var(--dim);
+        margin-top: 2px;
+      }
+
+      /* year map */
+      .map-wrap {
+        position: relative;
+        margin-top: 6px;
+      }
+      .map-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        overflow: visible;
+      }
+      .year-bar {
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .year-bar:hover .bar {
+        filter: brightness(1.25);
+      }
+      .year-bar .bar {
+        transition: 0.15s;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 0.76rem;
+        color: var(--dim);
+        margin-top: 10px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        margin-right: 6px;
+      }
+      .map-readout {
+        margin-top: 14px;
+        min-height: 2.6em;
+        font-size: 0.9rem;
+        color: var(--muted);
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        transition: 0.18s;
+      }
+      .map-readout b {
+        color: var(--text);
+      }
+      .gap-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .gap-item {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 0.86rem;
+        color: var(--muted);
+        padding: 10px 12px;
+        border-radius: 11px;
+        background: rgba(255, 107, 139, 0.06);
+        border: 1px solid rgba(255, 107, 139, 0.16);
+      }
+      .gap-item b {
+        color: #ffc4d0;
+      }
+
+      /* top games */
+      .game-list {
+        display: grid;
+        gap: 10px;
+      }
+      .game-row {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+      }
+      .tile {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: #150f26;
+        overflow: hidden;
+        position: relative;
+        flex: none;
+      }
+      .tile img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .tile.lg {
+        width: 64px;
+        height: 86px;
+        border-radius: 13px;
+        font-size: 1.15rem;
+      }
+      .art-hero {
+        margin-top: 16px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-end;
+      }
+      .art-hero .art-main {
+        width: 96px;
+        height: 132px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.06);
+        position: relative;
+        flex: none;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        color: #150f26;
+        font-size: 1.6rem;
+      }
+      .art-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .art-hero .art-meta { font-size: 0.8rem; color: var(--dim); line-height: 1.5; }
+      .art-hero .art-meta b { color: var(--text); }
+      .source-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.72rem;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 10px;
+        margin-top: 10px;
+      }
+      .source-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
+      .game-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .game-sub {
+        font-size: 0.75rem;
+        color: var(--dim);
+        margin-top: 2px;
+      }
+      .bar-track {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 99px;
+        margin-top: 6px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      }
+      .game-hours {
+        font-variant-numeric: tabular-nums;
+        font-size: 0.85rem;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .share-note {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 16px;
+        font-size: 0.82rem;
+        color: var(--dim);
+      }
+
+      /* abandoned */
+      .pct-lane {
+        display: flex;
+        gap: 5px;
+        margin: 16px 0 10px;
+        flex-wrap: wrap;
+      }
+      .dot {
+        width: 13px;
+        height: 13px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.09);
+      }
+      .dot.on {
+        background: linear-gradient(140deg, #ff9aa9, #ff6b8b);
+      }
+
+      /* actions */
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      .secondary {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 12px;
+        padding: 11px 16px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+        transition: 0.18s;
+      }
+      .secondary:hover {
+        border-color: #4a4070;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .price-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .price-tag {
+        font-size: 0.74rem;
+        padding: 3px 8px;
+        border-radius: 7px;
+        background: rgba(180, 135, 255, 0.22);
+        color: #dcc8ff;
+      }
+      .locked {
+        opacity: 0.55;
+      }
+
+      /* friend compare */
+      .compare-grid {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 12px;
+        align-items: center;
+        margin-top: 6px;
+      }
+      .side {
+        background: rgba(0, 0, 0, 0.24);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .side .tag {
+        font-size: 0.72rem;
+        color: var(--dim);
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+      }
+      .side .val {
+        font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-top: 6px;
+      }
+      .side .sub {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .vs {
+        font-size: 0.8rem;
+        color: var(--dim);
+        font-weight: 700;
+      }
+      .verdict {
+        margin-top: 14px;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+      .verdict b {
+        color: var(--accent-2);
+      }
+
+      /* monthly */
+      .monthly-line {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .monthly-num {
+        font-size: 1.9rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .caveat {
+        font-size: 0.78rem;
+        color: var(--dim);
+        margin-top: 10px;
+      }
+
+      /* ---------- Modal ---------- */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(6, 5, 12, 0.78);
+        backdrop-filter: blur(6px);
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        z-index: 60;
+        overflow-y: auto;
+      }
+      .backdrop[hidden] {
+        display: none;
+      }
+      .modal {
+        width: min(520px, 100%);
+        background: linear-gradient(170deg, #241f39, #14111f);
+        border: 1px solid #3a3258;
+        border-radius: 22px;
+        padding: clamp(20px, 4vw, 30px);
+        box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9);
+        margin: auto;
+      }
+      .modal h3 {
+        font-size: 1.32rem;
+        margin-bottom: 10px;
+      }
+      .modal p {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .modal-list {
+        list-style: none;
+        padding: 0;
+        margin: 18px 0;
+        display: grid;
+        gap: 10px;
+      }
+      .modal-list li {
+        display: flex;
+        gap: 10px;
+        font-size: 0.89rem;
+        color: #cfc7e4;
+        align-items: flex-start;
+      }
+      .modal-list svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        margin-top: 3px;
+        color: var(--ok);
+      }
+      .modal-box {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px dashed #4b4269;
+        border-radius: 13px;
+        padding: 12px;
+        font-size: 0.83rem;
+        color: var(--muted);
+        margin-top: 6px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      }
+      .modal-foot {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      .modal-foot .primary,
+      .modal-foot .secondary {
+        flex: 1 1 160px;
+        text-align: center;
+      }
+      .tiny {
+        font-size: 0.74rem;
+        color: var(--dim);
+        margin-top: 14px;
+      }
+
+      /* toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translate(-50%, 20px);
+        background: #2a2342;
+        border: 1px solid #463d68;
+        color: var(--text);
+        padding: 11px 18px;
+        border-radius: 12px;
+        font-size: 0.86rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s;
+        z-index: 80;
+        max-width: calc(100vw - 30px);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* print / poster */
+      @media print {
+        body {
+          background: #fff;
+          color: #111;
+        }
+        .top,
+        .hero,
+        .panel,
+        .actions,
+        .ghost-btn,
+        .share-note,
+        .backdrop,
+        .toast,
+        #step-building {
+          display: none !important;
+        }
+        .shell {
+          max-width: none;
+          padding: 0;
+        }
+        .card {
+          background: #fff;
+          border: 1px solid #bbb;
+          color: #111;
+          break-inside: avoid;
+        }
+        .headline,
+        .big-stat .num {
+          color: #111;
+          -webkit-text-fill-color: #111;
+          background: none;
+        }
+        .card p.body-text,
+        .metric .l,
+        .game-sub,
+        .side .sub,
+        .map-readout,
+        .caveat,
+        .legend {
+          color: #333;
+        }
+        .bento {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero-card {
+          grid-column: span 2;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .card.span2,
+        .card.span3,
+        .card.span4 {
+          grid-column: span 6;
+        }
+      }
+      @media (max-width: 620px) {
+        .manual-head {
+          display: none;
+        }
+        .manual-row {
+          grid-template-columns: minmax(0, 1fr) 38px;
+          grid-template-areas:
+            "name del"
+            "hours date";
+          gap: 8px;
+        }
+        .manual-row .m-name {
+          grid-area: name;
+        }
+        .manual-row .m-hours {
+          grid-area: hours;
+        }
+        .manual-row .m-date {
+          grid-area: date;
+        }
+        .manual-row .row-del {
+          grid-area: del;
+          justify-self: end;
+        }
+        .compare-grid {
+          grid-template-columns: 1fr;
+        }
+        .vs {
+          text-align: center;
+        }
+        .totals {
+          margin-left: 0;
+          flex-basis: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 16.5 9 10l3.4 4 3.1-6 4.5 8.5" stroke="#140f26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Playback<small>твоя жизнь в играх</small></span>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="btn-restart" type="button">Начать заново</button>
+        </div>
+      </header>
+
+      <!-- ================= INPUT ================= -->
+      <section id="step-input" aria-labelledby="input-title">
+        <div class="hero">
+          <span class="eyebrow">Личная история игрока</span>
+          <h1 id="input-title">Сколько лет <em>вашей жизни</em> ушло на игры?</h1>
+          <p class="lead">
+            Вставьте ссылку на профиль Steam или отметьте игры вручную — «Playback» соберёт одну страницу: годы,
+            часы, провалы и ту самую игру, которая съела половину времени.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="tabs" role="tablist" aria-label="Способ ввода">
+            <button class="tab" id="tab-steam" role="tab" aria-selected="true" aria-controls="pane-steam" type="button">
+              Ссылка на Steam
+            </button>
+            <button class="tab" id="tab-manual" role="tab" aria-selected="false" aria-controls="pane-manual" type="button">
+              Ввести вручную
+            </button>
+          </div>
+
+          <div id="pane-steam" role="tabpanel" aria-labelledby="tab-steam">
+            <label class="field" for="steam-url">
+              <span class="field-label"><b>Ссылка на профиль Steam</b><span class="hint">steamcommunity.com/id/… или /profiles/…</span></span>
+              <span class="input-row">
+                <input id="steam-url" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                  placeholder="https://steamcommunity.com/id/gamer2014" aria-describedby="steam-msg" />
+                <button class="primary" id="btn-steam" type="button">Собрать Playback</button>
+              </span>
+            </label>
+            <p class="msg" id="steam-msg" role="status" aria-live="polite"></p>
+
+            <div class="seed-row">
+              <span class="hint">Пусто? Покажем пример профиля из описания.</span>
+              <button class="demo-btn" id="btn-example" type="button">Пример из описания</button>
+            </div>
+
+            <div class="note">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 8v5m0 3.5v.5M12 3l9 16H3l9-16Z" stroke="#ffb86b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+              </svg>
+              <span>
+                Это демонстрационная версия. Ссылка разбирается локально, а библиотека и часы по ней
+                генерируются по seed — ни один запрос не уходит в Steam. Подключение Steam Web API
+                (ключ, лимиты, кэш обложек) — следующий этап.
+              </span>
+            </div>
+          </div>
+
+          <div id="pane-manual" role="tabpanel" aria-labelledby="tab-manual" class="hidden">
+            <div class="manual-head" aria-hidden="true">
+              <span>Игра</span><span>Часы</span><span>Первый запуск</span><span></span>
+            </div>
+            <div class="manual-list" id="manual-list"></div>
+            <div class="manual-foot">
+              <button class="demo-btn" id="btn-add-row" type="button">+ Добавить игру</button>
+              <span class="totals" id="manual-totals">Игр: <b>0</b> · Часов: <b>0</b></span>
+            </div>
+            <div class="actions">
+              <button class="primary" id="btn-manual" type="button">Собрать Playback</button>
+            </div>
+            <p class="msg" id="manual-msg" role="status" aria-live="polite"></p>
+            <p class="hint" style="margin-top: 10px">
+              Учтите каждую игру с часами больше нуля. Брошенные игры, «пожиратель половины» и карта годов
+              считаются из того, что вы ввели.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BUILDING ================= -->
+      <section id="step-building" class="building hidden" aria-live="polite">
+        <div class="ring" aria-hidden="true"></div>
+        <p class="build-text" id="build-text">Разбираю библиотеку…</p>
+      </section>
+
+      <!-- ================= STORY ================= -->
+      <section id="step-story" class="hidden" aria-labelledby="story-title">
+        <div class="story-head">
+          <div class="who">
+            <div class="avatar" id="avatar" aria-hidden="true">?</div>
+            <div style="min-width: 0">
+              <h2 id="story-title">Ваш Playback</h2>
+              <p class="meta" id="story-meta"></p>
+            </div>
+          </div>
+          <div class="chips" id="story-chips"></div>
+        </div>
+
+        <div class="bento">
+          <!-- HERO -->
+          <article class="card hero-card">
+            <div class="card-kicker">Главное</div>
+            <div class="big-stat">
+              <span class="num" id="hero-hours">0</span>
+              <span class="unit">часов</span>
+            </div>
+            <p class="headline" id="hero-headline"></p>
+            <div class="hero-metrics">
+              <div class="metric"><div class="v" id="m-years">—</div><div class="l">лет в играх</div></div>
+              <div class="metric"><div class="v" id="m-days">—</div><div class="l">дней подряд без сна</div></div>
+              <div class="metric"><div class="v" id="m-games">—</div><div class="l">игр в библиотеке</div></div>
+              <div class="metric"><div class="v" id="m-peak">—</div><div class="l">самый насыщенный год</div></div>
+            </div>
+          </article>
+
+          <!-- FIRST / LAST -->
+          <article class="card span3">
+            <div class="card-kicker">Начало и конец</div>
+            <h3 id="first-title">Первая игра</h3>
+            <p class="body-text" id="first-text"></p>
+            <div style="margin-top: 16px">
+              <h3 id="last-title">Последний запуск</h3>
+              <p class="body-text" id="last-text"></p>
+            </div>
+          </article>
+
+          <!-- HALF-EATER -->
+          <article class="card span3">
+            <div class="card-kicker">Пожиратель времени</div>
+            <div class="art-hero" id="hero-art"></div>
+            <h3 id="eater-title"></h3>
+            <p class="body-text" id="eater-text"></p>
+            <div class="bar-track" style="height: 10px; margin-top: 16px">
+              <div class="bar-fill" id="eater-bar" style="width: 0%"></div>
+            </div>
+            <p class="caveat" id="eater-caveat"></p>
+          </article>
+
+          <!-- YEAR MAP -->
+          <article class="card span4">
+            <div class="card-kicker">Карта годов <span class="hint">нажмите на год</span></div>
+            <div class="map-wrap">
+              <svg class="map-svg" id="year-map" role="img" aria-labelledby="year-map-title"></svg>
+              <span id="year-map-title" class="hidden">Карта активности по годам</span>
+            </div>
+            <div class="legend">
+              <span><i style="background: linear-gradient(180deg, #b487ff, #6f45c9)"></i>часы за год</span>
+              <span><i style="background: rgba(255, 255, 255, 0.08)"></i>год без данных</span>
+            </div>
+            <div class="map-readout" id="map-readout">Выберите год, чтобы посмотреть сводку.</div>
+            <p class="caveat" id="map-caveat"></p>
+          </article>
+
+          <!-- ABANDONED -->
+          <article class="card span2">
+            <div class="card-kicker">Брошенные игры</div>
+            <div class="big-stat">
+              <span class="num" id="abandon-num" style="font-size: clamp(2.1rem, 6vw, 2.9rem)">0</span>
+              <span class="unit" id="abandon-unit">игр</span>
+            </div>
+            <p class="body-text" id="abandon-text"></p>
+            <div class="pct-lane" id="pct-lane" aria-hidden="true"></div>
+            <p class="caveat" id="abandon-caveat"></p>
+          </article>
+
+          <!-- TOP GAMES -->
+          <article class="card span2">
+            <div class="card-kicker">Топ по часам</div>
+            <div class="game-list" id="top-games"></div>
+            <button class="secondary" id="btn-top-games" type="button" style="margin-top: 14px; width: 100%">
+              Показать все игры
+            </button>
+          </article>
+
+          <!-- PROVALY -->
+          <article class="card span2">
+            <div class="card-kicker">Где провалы</div>
+            <h3 id="gaps-title"></h3>
+            <div class="gap-list" id="gap-list"></div>
+            <p class="caveat">Провал — год, где сыграно меньше 25% от вашего среднего года.</p>
+          </article>
+
+          <!-- SHARE + MONTHLY + COMPARE -->
+          <article class="card span3">
+            <div class="card-kicker">Поделиться и вернуться</div>
+            <h3>История про вас — а не топ игр</h3>
+            <p class="body-text" id="share-line"></p>
+            <div class="actions">
+              <button class="secondary primary price-btn" id="btn-share-card" type="button">
+                Картинка для соцсетей <span class="price-tag">129 ₽</span>
+              </button>
+              <button class="secondary price-btn" id="btn-full-report" type="button">
+                Полный отчёт за все годы <span class="price-tag">299 ₽</span>
+              </button>
+              <button class="secondary" id="btn-copy" type="button">Скопировать итог</button>
+            </div>
+            <p class="share-note" id="share-note"></p>
+          </article>
+
+          <article class="card span3">
+            <div class="card-kicker">Раз в месяц, не каждый день</div>
+            <h3>Что изменилось с прошлого раза</h3>
+            <p class="body-text" id="monthly-text"></p>
+            <div class="monthly-line">
+              <span class="monthly-num" id="monthly-delta">+0 ч</span>
+              <button class="secondary" id="btn-recalc" type="button">Пересчитать сейчас</button>
+            </div>
+            <p class="caveat" id="monthly-caveat"></p>
+          </article>
+
+          <article class="card span6" id="compare-card">
+            <div class="card-kicker">Сравнение с другом <span class="chip kicker-chip manual">бесплатно</span></div>
+            <h3>Кто прожил больше?</h3>
+            <p class="body-text" id="compare-intro"></p>
+            <div class="compare-grid" style="margin-top: 16px">
+              <div class="side">
+                <div class="tag">Вы</div>
+                <div class="val" id="cmp-me">—</div>
+                <div class="sub" id="cmp-me-sub">—</div>
+              </div>
+              <div class="vs">VS</div>
+              <div class="side">
+                <div class="tag">Друг</div>
+                <div style="display: flex; gap: 8px; margin-top: 4px">
+                  <input id="friend-url" type="text" placeholder="Ссылка друга на Steam" aria-label="Ссылка друга на Steam" style="flex: 1" />
+                  <button class="secondary" id="btn-friend" type="button" style="padding: 11px 14px">Собрать</button>
+                </div>
+                <div class="val" id="cmp-friend" style="font-size: 1.1rem; margin-top: 10px">—</div>
+                <div class="sub" id="cmp-friend-sub">Вставьте ссылку друга</div>
+              </div>
+            </div>
+            <p class="verdict" id="compare-verdict"></p>
+            <div class="actions">
+              <button class="secondary price-btn" id="btn-deep-compare" type="button">
+                Глубокая версия сравнения <span class="price-tag">149 ₽</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- Modal -->
+    <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal" id="modal"></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var CURRENT_YEAR = 2026;
+        // ---------- Constants (each marked with its origin) ----------
+        var ABANDONED_MAX_HOURS = 2; // from brief: "бросил 43 игры на 2 часах"
+        var ABANDONED_IDLE_MONTHS = 12; // our threshold: not launched in a year
+        var ABANDONED_PEER_PCT = 71; // from brief: reference stat, not computed
+        var GAP_SHARE = 0.25; // our rule for a "провал" year
+        var PRICE_REPORT = 299;
+        var PRICE_PICTURE = 129;
+        var PRICE_SOCIAL = 199;
+        var PRICE_DEEP_COMPARE = 149;
+        var MONTHLY_HINT_DAYS = 30;
+
+        var els = {
+          input: document.getElementById("step-input"),
+          building: document.getElementById("step-building"),
+          story: document.getElementById("step-story"),
+          steamUrl: document.getElementById("steam-url"),
+          steamMsg: document.getElementById("steam-msg"),
+          manualList: document.getElementById("manual-list"),
+          manualTotals: document.getElementById("manual-totals"),
+          manualMsg: document.getElementById("manual-msg"),
+          backdrop: document.getElementById("backdrop"),
+          modal: document.getElementById("modal"),
+          toast: document.getElementById("toast")
+        };
+
+        var state = {
+          games: [],
+          source: "steam",
+          label: "",
+          seedText: "",
+          snapshotHours: null,
+          lastCheck: null,
+          friend: null,
+          art: {},
+          avatarUrl: "",
+          profile: null
+        };
+
+        // ---------- Storage (may be unavailable in sandboxed preview) ----------
+        var STORAGE_KEY = "playback.history.v1";
+        function safeLoad() {
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        function safeSave(obj) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        // ---------- Helpers ----------
+        function relYears(date) {
+          var diff = CURRENT_YEAR - date.getFullYear();
+          if (diff <= 0) return "в этом году";
+          var mod10 = diff % 10, mod100 = diff % 100;
+          var word = mod100 > 10 && mod100 < 20 ? "лет" : mod10 === 1 ? "год" : mod10 >= 2 && mod10 <= 4 ? "года" : "лет";
+          return diff + " " + word + " назад";
+        }
+
+        function fmtNum(n) {
+          return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+        function plural(n, one, few, many) {
+          var a = Math.abs(n) % 100, b = a % 10;
+          if (a > 10 && a < 20) return many;
+          if (b > 1 && b < 5) return few;
+          if (b === 1) return one;
+          return many;
+        }
+        var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+        var MON_GEN = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+        var MONTHS_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+        var MONTHS_PREP = ["январе", "феврале", "марте", "апреле", "мае", "июне", "июле", "августе", "сентябре", "октябре", "ноябре", "декабре"];
+
+        function hashSeed(str) {
+          var h = 2166136261 >>> 0;
+          for (var i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619) >>> 0;
+          }
+          return h || 1;
+        }
+        function rng(seed) {
+          var s = seed >>> 0;
+          return function () {
+            s = (s + 0x6d2b79f5) >>> 0;
+            var t = s;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        // ---------- Steam URL parsing ----------
+        function parseSteam(input) {
+          var raw = String(input || "").trim();
+          if (!raw) return { ok: false, error: "Вставьте ссылку на профиль Steam или перейдите на вкладку ручного ввода." };
+          var normalized = raw.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+          var m = /^(?:steamcommunity\.com)\/(id|profiles)\/([A-Za-z0-9_\-\.]+)/i.exec(normalized);
+          if (!m) {
+            if (/^7656119\d{10}$/.test(raw)) return { ok: true, kind: "id64", value: raw, label: raw };
+            return {
+              ok: false,
+              error: "Не похоже на ссылку Steam. Нужен адрес вида steamcommunity.com/id/ваш-ник или /profiles/76561198000000000."
+            };
+          }
+          var kind = m[1].toLowerCase();
+          var value = m[2];
+          if (kind === "profiles" && !/^\d{17}$/.test(value)) {
+            return { ok: false, error: "В адресе /profiles/ номер SteamID64 должен состоять из 17 цифр." };
+          }
+          return { ok: true, kind: kind, value: value, label: kind === "id" ? value : "steamID64 " + value };
+        }
+
+        // ---------- Demo library generation (deterministic by seed) ----------
+        // Пример из описания продукта: 11 лет, 2 340 ч, Dota 2 — 1 120 ч, 43 брошенные игры.
+        var EXAMPLE_HOURS = 2340;
+        var EXAMPLE_YEAR_TARGET = {
+          2014: 96, 2015: 210, 2016: 300, 2017: 40, 2018: 38, 2019: 210,
+          2020: 415, 2021: 425, 2022: 260, 2023: 170, 2024: 120, 2025: 56
+        };
+        var EXAMPLE_YEARS = Object.keys(EXAMPLE_YEAR_TARGET).map(Number);
+
+        function buildExampleLibrary() {
+          var games = [];
+          var spent = {};
+          EXAMPLE_YEARS.forEach(function (y) { spent[y] = 0; });
+
+          function pushGame(title, map, firstDate, lastDate) {
+            var hours = 0;
+            Object.keys(map).forEach(function (y) {
+              map[y] = Math.max(0, map[y]);
+              hours += map[y];
+              spent[Number(y)] += map[y];
+            });
+            games.push({ title: title, hours: hours, firstPlayed: firstDate, lastPlayed: lastDate, byYear: map });
+          }
+
+          pushGame("Dota 2", { "2015": 90, "2016": 170, "2017": 30, "2018": 30, "2019": 160, "2020": 230, "2021": 230, "2022": 180 },
+            new Date(2015, 8, 4), new Date(2022, 10, 12));
+
+          pushGame("Counter-Strike: Source", { "2014": 60, "2015": 45, "2016": 30, "2019": 25, "2020": 20, "2021": 20, "2022": 14 },
+            new Date(2014, 5, 21), new Date(2022, 2, 17));
+
+          var abandonedTitles = [
+            "Hollow Knight", "Celeste", "Outer Wilds", "Disco Elysium", "Hades", "Subnautica", "Slay the Spire",
+            "Death Stranding", "DOOM Eternal", "Ori and the Will of the Wisps", "Sea of Thieves",
+            "Deep Rock Galactic", "Among Us", "Phasmophobia", "Factorio", "Cities: Skylines", "RimWorld",
+            "Baldur's Gate 3", "Elden Ring", "Apex Legends", "Fall Guys", "Valorant", "Garry's Mod",
+            "Skyrim", "Euro Truck Simulator 2", "Rocket League", "Path of Exile", "War Thunder", "World of Tanks",
+            "Minecraft", "Stardew Valley", "Crusader Kings III", "Football Manager 2021", "FIFA 21",
+            "Half-Life 2", "Red Dead Redemption 2", "Kingdom Come: Deliverance", "The Forest", "Sons of the Forest",
+            "Satisfactory", "No Man's Sky", "Cyberpunk 2077", "Hogwarts Legacy"
+          ];
+          var r = rng(hashSeed("playback-example-abandoned"));
+          abandonedTitles.forEach(function (t, i) {
+            var y = 2015 + (i % 8);
+            var h = i % 2 === 0 ? 2 : 1;
+            if (spent[y] + h > EXAMPLE_YEAR_TARGET[y]) h = 1;
+            var map = {};
+            map[String(y)] = h;
+            pushGame(t, map,
+              new Date(y, (i * 3) % 12, 4 + (i % 19)),
+              new Date(y, (i * 5) % 11, 6 + (i % 17)));
+          });
+
+          var others = [
+            { t: "PUBG: BATTLEGROUNDS", from: 2017, to: 2022, w: 1.5, last: [2022, 6, 11] },
+            { t: "Counter-Strike 2", from: 2023, to: 2025, w: 1.5, last: [2025, 1, 26] },
+            { t: "Rust", from: 2020, to: 2022, w: 1.1, last: [2022, 3, 9] },
+            { t: "The Witcher 3", from: 2015, to: 2016, w: 0.9, last: [2016, 8, 4] },
+            { t: "Team Fortress 2", from: 2014, to: 2019, w: 0.7, last: [2019, 10, 16] },
+            { t: "Left 4 Dead 2", from: 2014, to: 2018, w: 0.6, last: [2018, 2, 21] },
+            { t: "Terraria", from: 2015, to: 2021, w: 0.55, last: [2021, 5, 3] },
+            { t: "Portal 2", from: 2014, to: 2016, w: 0.3, last: [2016, 1, 12] },
+            { t: "GTA V", from: 2015, to: 2019, w: 0.8, last: [2019, 8, 27] },
+            { t: "Minecraft", from: 2014, to: 2020, w: 0.6, last: [2020, 4, 2] },
+            { t: "Path of Exile", from: 2019, to: 2022, w: 0.7, last: [2022, 9, 19] },
+            { t: "Rocket League", from: 2016, to: 2020, w: 0.5, last: [2020, 7, 30] },
+            { t: "Euro Truck Simulator 2", from: 2014, to: 2018, w: 0.35, last: [2018, 6, 12] },
+            { t: "Factorio", from: 2020, to: 2022, w: 0.45, last: [2022, 2, 6] },
+            { t: "Apex Legends", from: 2019, to: 2021, w: 0.4, last: [2021, 11, 8] },
+            { t: "Elden Ring", from: 2022, to: 2023, w: 0.5, last: [2023, 4, 14] },
+            { t: "Baldur's Gate 3", from: 2024, to: 2025, w: 0.6, last: [2025, 2, 2] },
+            { t: "Stardew Valley", from: 2016, to: 2019, w: 0.3, last: [2019, 3, 21] },
+            { t: "Hollow Knight: Silksong", from: 2024, to: 2025, w: 0.35, last: [2025, 1, 12] }
+          ];
+          var alloc = {};
+          others.forEach(function (o) { alloc[o.t] = {}; });
+
+          EXAMPLE_YEARS.forEach(function (y) {
+            var resid = EXAMPLE_YEAR_TARGET[y] - spent[y];
+            if (resid <= 0) return;
+            var active = others.filter(function (o) { return o.from <= y && o.to >= y; });
+            if (!active.length) return;
+            var wsum = active.reduce(function (a, o) { return a + o.w; }, 0);
+            var given = 0;
+            var marks = active.map(function (o) {
+              var v = Math.floor((resid * o.w) / wsum);
+              given += v;
+              return { o: o, v: v };
+            });
+            var left = resid - given;
+            marks.sort(function (a, b) { return b.o.w - a.o.w; });
+            for (var i = 0; i < left; i++) marks[i % marks.length].v += 1;
+            marks.forEach(function (m) {
+              if (m.v > 0) alloc[m.o.t][y] = m.v;
+            });
+          });
+
+          others.forEach(function (o) {
+            var map = alloc[o.t];
+            var years = Object.keys(map).map(Number);
+            if (!years.length) return;
+            var firstY = Math.min.apply(null, years);
+            var firstDate = new Date(firstY, firstY === 2014 ? 7 : 1, 9 + (hashSeed(o.t) % 15));
+            var lastDate = new Date(o.last[0], o.last[1], o.last[2]);
+            pushGame(o.t, map, firstDate, lastDate);
+          });
+
+          var total = 0;
+          games.forEach(function (g) { total += g.hours; });
+          var diff = EXAMPLE_HOURS - total;
+          if (diff !== 0) {
+            var host = games.filter(function (g) { return g.title !== "Dota 2"; })
+              .sort(function (x, y) { return y.hours - x.hours; })[0];
+            var hostYears = Object.keys(host.byYear).map(Number).sort();
+            var lastYearKey = String(hostYears[hostYears.length - 1]);
+            host.byYear[lastYearKey] = Math.max(0, host.byYear[lastYearKey] + diff);
+            host.hours += diff;
+          }
+
+          return games;
+        }
+
+        var POOL = [
+          { t: "Dota 2", base: 1 }, { t: "Counter-Strike: Source", base: 0.13 }, { t: "Counter-Strike 2", base: 0.24 },
+          { t: "PUBG: BATTLEGROUNDS", base: 0.15 }, { t: "Portal 2", base: 0.015 }, { t: "Half-Life 2", base: 0.02 },
+          { t: "Team Fortress 2", base: 0.1 }, { t: "Rust", base: 0.11 }, { t: "GTA V", base: 0.09 },
+          { t: "Terraria", base: 0.06 }, { t: "The Witcher 3", base: 0.08 }, { t: "Skyrim", base: 0.07 },
+          { t: "Euro Truck Simulator 2", base: 0.05 }, { t: "Rocket League", base: 0.035 }, { t: "Path of Exile", base: 0.055 },
+          { t: "Left 4 Dead 2", base: 0.045 }, { t: "Garry's Mod", base: 0.033 }, { t: "Baldur's Gate 3", base: 0.062 },
+          { t: "Elden Ring", base: 0.058 }, { t: "Cyberpunk 2077", base: 0.049 }, { t: "Stardew Valley", base: 0.03 },
+          { t: "RimWorld", base: 0.041 }, { t: "Factorio", base: 0.048 }, { t: "Hollow Knight", base: 0.019 },
+          { t: "Hades", base: 0.017 }, { t: "Apex Legends", base: 0.038 }, { t: "Valorant", base: 0.05 },
+          { t: "Football Manager 2021", base: 0.09 }, { t: "FIFA 21", base: 0.06 }, { t: "Fall Guys", base: 0.012 },
+          { t: "Minecraft", base: 0.07 }, { t: "Death Stranding", base: 0.02 }, { t: "Red Dead Redemption 2", base: 0.036 },
+          { t: "DOOM Eternal", base: 0.018 }, { t: "Cities: Skylines", base: 0.026 }, { t: "Crusader Kings III", base: 0.024 },
+          { t: "War Thunder", base: 0.043 }, { t: "World of Tanks", base: 0.05 }, { t: "Deep Rock Galactic", base: 0.021 },
+          { t: "Sea of Thieves", base: 0.023 }, { t: "Among Us", base: 0.008 }, { t: "Phasmophobia", base: 0.014 },
+          { t: "Subnautica", base: 0.016 }, { t: "Slay the Spire", base: 0.013 }, { t: "Celeste", base: 0.007 },
+          { t: "Outer Wilds", base: 0.011 }, { t: "Disco Elysium", base: 0.009 }, { t: "Ori and the Will of the Wisps", base: 0.008 }
+        ];
+
+        function generateLibrary(parsed) {
+          var r = rng(hashSeed((parsed.kind || "") + ":" + parsed.value));
+          var totalHours = Math.round(900 + r() * 2400);
+          var mapping = [
+            { y: 2014, w: 1.0 }, { y: 2015, w: 0.95 }, { y: 2016, w: 0.72 }, { y: 2017, w: 0.35 },
+            { y: 2018, w: 0.18 }, { y: 2019, w: 0.55 }, { y: 2020, w: 0.95 }, { y: 2021, w: 0.8 },
+            { y: 2022, w: 0.62 }, { y: 2023, w: 0.7 }, { y: 2024, w: 0.45 }, { y: 2025, w: 0.3 }, { y: 2026, w: 0.1 }
+          ];
+          var weights = mapping.map(function (p) {
+            var penalty = r() < 0.35 ? 0.15 : 1;
+            return { y: p.y, w: p.w * penalty * (0.65 + r() * 0.7) };
+          });
+          var sumW = weights.reduce(function (a, b) { return a + b.w; }, 0);
+          var byYear = weights.map(function (p) {
+            return { y: p.y, hours: (totalHours * p.w) / sumW };
+          });
+          var yearsWithData = byYear.filter(function (p) { return p.hours > 0; });
+
+          var mainName = POOL[0].t;
+          var mainTarget = Math.round(totalHours * (0.42 + r() * 0.1));
+          var games = [];
+          var mainFirstYear = 2015 + Math.floor(r() * 2);
+          games.push({ title: mainName, hours: mainTarget, years: yearsWithData.filter(function (p) { return p.y >= mainFirstYear; }), firstYear: mainFirstYear });
+
+          var totalOther = totalHours - mainTarget;
+          var others = POOL.slice(1);
+          var count = Math.min(others.length, 18 + Math.floor(r() * 16));
+          var picks = others.slice(0, count).map(function (g) {
+            return { t: g.t, weight: g.base * (0.4 + r() * 1.6) };
+          });
+          var sumOtherW = picks.reduce(function (a, b) { return a + b.weight; }, 0);
+          picks.sort(function (a, b) { return b.weight - a.weight; });
+
+          picks.forEach(function (p, idx) {
+            var share = (p.weight / sumOtherW) * totalOther;
+            var hours = Math.max(1, Math.round(share * (0.75 + r() * 0.4)));
+            var firstYear = 2014 + Math.floor(r() * Math.max(1, CURRENT_YEAR - 2014));
+            var span = yearsWithData.filter(function (pp) { return pp.y >= firstYear; });
+            if (!span.length) {
+              firstYear = yearsWithData[0].y;
+              span = yearsWithData;
+            }
+            games.push({ title: p.t, hours: hours, years: span, firstYear: firstYear, dropped: idx > 8 && r() < 0.6 });
+          });
+
+          // split each year's hours across the games active in that year
+          var yearTotals = {};
+          yearsWithData.forEach(function (yy) { yearTotals[yy.y] = 0; });
+          games.forEach(function (g) {
+            var wsum = g.years.reduce(function (a, b) { return a + b.w / 10 + r(); }, 0) || 1;
+            g.yearlyShare = {};
+            g.years.forEach(function (yy) {
+              var w = yy.w / 10 + r();
+              g.yearlyShare[yy.y] = w / wsum;
+            });
+          });
+          games.forEach(function (g) {
+            Object.keys(g.yearlyShare).forEach(function (y) {
+              yearTotals[y] = (yearTotals[y] || 0) + g.hours * g.yearlyShare[y];
+            });
+          });
+
+          // CS: Source style: first game in June 2014
+          var first = { title: "Counter-Strike: Source", hours: Math.max(12, Math.round(totalHours * 0.014)) };
+          if (!games.some(function (g) { return g.title === "Counter-Strike: Source"; })) {
+            games.push({ title: first.title, hours: first.hours, years: [yearsWithData[0]], firstYear: 2014 });
+          }
+
+          var result = games.map(function (g) {
+            var firstDate = dateInYear(Math.min.apply(null, g.years.map(function (p) { return p.y; })) || 2014, r);
+            var lastYear = Math.max.apply(null, g.years.map(function (p) { return p.y; }));
+            var lastDate = null;
+            if (g.dropped) {
+              lastDate = dateInYear(Math.min(firstDate.getFullYear() + (r() < 0.5 ? 0 : 1), 2020), r);
+              g.hours = Math.max(1, Math.min(g.hours, Math.round(1 + r() * 2)));
+            } else if (r() < 0.18) {
+              lastDate = new Date(2021 + Math.floor(r() * 3), Math.floor(r() * 11), 3 + Math.floor(r() * 20));
+            } else {
+              lastDate = dateInYear(lastYear, r);
+            }
+            return {
+              title: g.title,
+              hours: Math.round(g.hours),
+              firstPlayed: firstDate,
+              lastPlayed: lastDate,
+              _yearShare: g.yearlyShare || {}
+            };
+          });
+
+          result.forEach(function (g) {
+            var share = g._yearShare || {};
+            var total = Object.keys(share).reduce(function (a, k) { return a + share[k]; }, 0);
+            g.byYear = {};
+            if (total > 0) {
+              Object.keys(share).forEach(function (y) {
+                g.byYear[y] = (g.hours * share[y]) / total;
+              });
+            } else {
+              g.byYear[String(g.firstPlayed.getFullYear())] = g.hours;
+            }
+            delete g._yearShare;
+          });
+
+          result.sort(function (a, b) { return b.hours - a.hours; });
+          return result;
+        }
+
+        function dateInYear(year, r) {
+          return new Date(year, Math.floor(r() * 12), 1 + Math.floor(r() * 27));
+        }
+
+        // ---------- Derived analytics ----------
+        function analyze(games) {
+          var list = games.filter(function (g) { return g.hours > 0 || g.neverPlayed; });
+          var neverPlayed = list.filter(function (g) { return g.neverPlayed; });
+          var total = Math.round(list.reduce(function (a, g) { return a + g.hours; }, 0));
+          var firstDates = list.map(function (g) { return g.firstPlayed.getTime(); });
+          var start = new Date(Math.min.apply(null, firstDates));
+          var startYear = start.getFullYear();
+          var now = new Date();
+          var idleMs = ABANDONED_IDLE_MONTHS * 30.44 * 24 * 3600 * 1000;
+
+          // Steam не даёт различить «0 часов» и «играл меньше часа» — считаем как есть.
+          var abandoned = list.filter(function (g) {
+            if (g.neverPlayed) return false;
+            var idle = now.getTime() - g.lastPlayed.getTime() > idleMs;
+            return g.hours <= ABANDONED_MAX_HOURS && idle;
+          });
+
+          var byYear = {};
+          list.forEach(function (g) {
+            Object.keys(g.byYear || {}).forEach(function (y) {
+              byYear[y] = (byYear[y] || 0) + g.byYear[y];
+            });
+          });
+          var years = [];
+          for (var y = startYear; y <= CURRENT_YEAR; y++) {
+            years.push({ year: y, hours: Math.round(byYear[String(y)] || 0) });
+          }
+          var lastActivity = years.slice().reverse().filter(function (p) { return p.hours > 0; })[0] || years[0];
+          var spanYears = Math.max(1, lastActivity.year - startYear);
+          var spanFromAccount = false;
+          var playedYears = years.filter(function (p) { return p.hours > 0; });
+          var avg = playedYears.length ? playedYears.reduce(function (a, p) { return a + p.hours; }, 0) / playedYears.length : 0;
+          var peak = playedYears.slice().sort(function (a, b) { return b.hours - a.hours; })[0] || { year: startYear, hours: 0 };
+          var gaps = years.filter(function (p) { return p.hours < avg * GAP_SHARE; });
+
+          var sorted = list.slice().sort(function (a, b) { return b.hours - a.hours; });
+          var eater = sorted[0];
+          var meaningful = list.filter(function (g) { return g.hours >= Math.max(10, total * 0.002); });
+          var firstGame = (meaningful.length ? meaningful : list).slice()
+            .sort(function (a, b) { return a.firstPlayed - b.firstPlayed; })[0];
+
+          return {
+            total: total,
+            count: list.length,
+            neverPlayed: neverPlayed.length,
+            start: start,
+            startYear: startYear,
+            spanYears: spanYears,
+            days: total / 24,
+            abandoned: abandoned,
+            years: years,
+            avgYear: avg,
+            peak: peak,
+            gaps: gaps,
+            eater: eater,
+            firstGame: firstGame,
+            sorted: sorted
+          };
+        }
+
+        // ---------- Rendering ----------
+        function initials(name) {
+          var parts = String(name).replace(/[_-]+/g, " ").trim().split(/\s+/);
+          if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+          return String(name).slice(0, 2).toUpperCase();
+        }
+        var PALETTE = ["#c9a2ff", "#8fe9d2", "#ffca8a", "#ff9db3", "#9fd0ff", "#d6ff9a", "#e0b6ff", "#9ff2e4", "#ffd6a1", "#b6c8ff"];
+        function colorFor(title) {
+          return PALETTE[hashSeed(title) % PALETTE.length];
+        }
+        function tile(title, appid) {
+          var url = artFor(appid, "header");
+          var inner = url ? artImg(url, title) : escapeHtml(initials(title));
+          return '<span class="tile" style="background:' + colorFor(title) + '">' + inner + "</span>";
+        }
+
+        function renderStory() {
+          var a = analyze(state.games);
+          var names = state.games.map(function (g) { return g.title; });
+
+          var avatarEl = document.getElementById("avatar");
+          if (state.source === "live" && state.avatarUrl) {
+            avatarEl.style.backgroundImage = "url(/api/art?url=" + encodeURIComponent(state.avatarUrl) + ")";
+            avatarEl.style.backgroundSize = "cover";
+            avatarEl.style.backgroundPosition = "center";
+            avatarEl.textContent = "";
+          } else {
+            avatarEl.style.backgroundImage = "";
+            avatarEl.textContent = initials(state.label || "Playback");
+          }
+          document.getElementById("story-title").textContent = state.label ? "Playback: " + state.label : "Ваша хроника";
+          document.getElementById("story-meta").textContent =
+            "Собрано " + new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) +
+            " · " + fmtNum(a.count) + " " + plural(a.count, "игра", "игры", "игр") + " в библиотеке";
+
+          var heroArt = document.getElementById("hero-art");
+          if (heroArt) {
+            var eaterArt = artFor(a.eater.appid, "");
+            var eaterMeta = a.eater.appid && state.art && state.art[a.eater.appid] ? state.art[a.eater.appid] : null;
+            heroArt.innerHTML =
+              '<div class="art-main" style="background:' + colorFor(a.eater.title) + '">' +
+              (eaterArt ? artImg(eaterArt, a.eater.title) : escapeHtml(initials(a.eater.title))) + "</div>" +
+              '<div class="art-meta"><b>' + escapeHtml(a.eater.title) + "</b><br>" +
+              (eaterMeta && eaterMeta.genres && eaterMeta.genres.length ? escapeHtml(eaterMeta.genres.join(" · ")) + "<br>" : "") +
+              (eaterMeta && eaterMeta.metacritic ? "Metacritic " + eaterMeta.metacritic + "<br>" : "") +
+              fmtNum(a.eater.hours) + " ч · " + Math.round((a.eater.hours / a.total) * 100) + "% времени</div>";
+          }
+
+          var chips = document.getElementById("story-chips");
+          var chipHtml = state.source === "live"
+            ? '<span class="chip" style="color:#a9efdd;border-color:rgba(94,231,195,0.35);background:rgba(94,231,195,0.08)">Steam API, реальные данные</span>' +
+              (state.avatarUrl ? '<span class="chip">аватар из Steam</span>' : '')
+            : state.source === "steam"
+            ? '<span class="chip demo">Демо-данные по seed</span><span class="chip">без Steam API</span>'
+            : '<span class="chip manual">Ручной ввод</span><span class="chip">локально</span>';
+          chips.innerHTML = chipHtml;
+
+          // HERO
+          document.getElementById("hero-hours").textContent = fmtNum(a.total);
+          var sleepDays = Math.floor(a.days);
+          document.getElementById("hero-headline").innerHTML =
+            "Вы играете <b>" + a.spanYears + " " + plural(a.spanYears, "год", "года", "лет") + "</b>. " +
+            "За это время — <b>" + fmtNum(a.total) + " " + plural(a.total, "час", "часа", "часов") + "</b>. " +
+            "Это больше, чем <b>" + fmtNum(sleepDays) + " " + plural(sleepDays, "день", "дня", "дней") + "</b> подряд без сна.";
+          document.getElementById("m-years").textContent = String(a.spanYears);
+          document.getElementById("m-days").textContent = fmtNum(sleepDays);
+          document.getElementById("m-games").textContent = fmtNum(a.count);
+          document.getElementById("m-peak").textContent = String(a.peak.year);
+
+          // FIRST / LAST
+          var fg = a.firstGame;
+          var mapCaveat = document.getElementById("map-caveat");
+          if (mapCaveat) {
+            mapCaveat.textContent = state.source === "live"
+              ? "Годы распределены оценкой: Steam отдаёт часы и дату последнего запуска, но не историю по годам. Частичный первый и последний год показаны пропорционально месяцам."
+              : "";
+          }
+          if (state.source === "live" && state.profile && state.profile.created) {
+            var created = new Date(state.profile.created * 1000);
+            var inSteam = CURRENT_YEAR - created.getFullYear();
+            document.getElementById("first-title").textContent = "Откуда всё началось";
+            document.getElementById("first-text").innerHTML =
+              "Аккаунт Steam создан <b>" + MONTHS_NOM[created.getMonth()] + " " + created.getFullYear() + "</b> — это " +
+              inSteam + " " + plural(inSteam, "год", "года", "лет") + " в играх. " +
+              "Самая ранняя по оценке: <b>" + fg.title + "</b>, " + fmtNum(fg.hours) + " " +
+              plural(Math.round(fg.hours), "час", "часа", "часов") + ". Последний запуск — <b>" + relYears(fg.lastPlayed) + "</b>.";
+          } else {
+          document.getElementById("first-title").textContent = "Откуда всё началось";
+          document.getElementById("first-text").innerHTML =
+            "Первая игра — <b>" + fg.title + "</b>, " + MONTHS_NOM[fg.firstPlayed.getMonth()] + " " + fg.firstPlayed.getFullYear() +
+            " — первый запуск. Всего " +
+            fmtNum(fg.hours) + " " + plural(Math.round(fg.hours), "час", "часа", "часов") + "</b>. Последний раз включали — <b>" +
+            relYears(fg.lastPlayed) + "</b>.";
+          }
+
+          var lastRun = a.sorted.slice().sort(function (x, y) { return y.lastPlayed - x.lastPlayed; })[0];
+          document.getElementById("last-title").textContent = "Последний запуск — " + relYears(lastRun.lastPlayed);
+          document.getElementById("last-text").textContent =
+            "Самое свежее: " + lastRun.title + " — " +
+            "в " + MONTHS_PREP[lastRun.lastPlayed.getMonth()] + " " + lastRun.lastPlayed.getFullYear() + " года.";
+
+          // EATER
+          var eaterShare = Math.round((a.eater.hours / a.total) * 100);
+          document.getElementById("eater-title").textContent = a.eater.title;
+          document.getElementById("eater-text").innerHTML =
+            "Одна игра съела <b>" + (eaterShare >= 55 ? "больше половины" : eaterShare >= 45 ? "почти половину" : eaterShare + "%") +
+            "</b> всего времени: " + fmtNum(a.eater.hours) + " " + plural(Math.round(a.eater.hours), "час", "часа", "часов") + ".";
+          document.getElementById("eater-bar").style.width = Math.min(100, eaterShare) + "%";
+          document.getElementById("eater-caveat").textContent =
+            "Доля от " + fmtNum(a.total) + " " + plural(a.total, "часа", "часов", "часов") + ". Расчёт из данных, а не готовая цифра." +
+            (state.source === "live" ? " Дата первого запуска по Steam недоступна — годы распределены по часам игры." : "");
+
+          renderYearMap(a);
+          renderAbandoned(a);
+          renderTop(a);
+          renderGaps(a);
+          renderShare(a);
+          renderMonthly(a);
+          renderCompare(a);
+          return a;
+        }
+
+        function renderYearMap(a) {
+          var svg = document.getElementById("year-map");
+          var W = 640, H = 240, padL = 6, padR = 6, padT = 14, padB = 30;
+          var plotH = H - padT - padB;
+          var maxH = Math.max.apply(null, a.years.map(function (p) { return p.hours; }).concat([1]));
+          var n = a.years.length;
+          var step = (W - padL - padR) / Math.max(1, n);
+          var barW = Math.max(6, Math.min(50, step * 0.66));
+          var avgY = padT + plotH - (a.avgYear / maxH) * plotH;
+
+          var parts = [];
+          parts.push('<defs><linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#b487ff"/><stop offset="100%" stop-color="#6f45c9"/></linearGradient>' +
+            '<linearGradient id="barDim" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#4b3f75"/><stop offset="100%" stop-color="#2c2644"/></linearGradient></defs>');
+
+          a.years.forEach(function (p, i) {
+            var x = padL + i * step + (step - barW) / 2;
+            var hgt = p.hours > 0 ? Math.max(3, (p.hours / maxH) * plotH) : 3;
+            var yPos = padT + plotH - hgt;
+            var isGap = p.hours < a.avgYear * GAP_SHARE;
+            var fill = p.hours === 0 ? "rgba(255,255,255,0.07)" : isGap ? "url(#barDim)" : "url(#barGrad)";
+            parts.push('<g class="year-bar" data-year="' + p.year + '" role="button" tabindex="0" aria-label="' + p.year + ': ' + p.hours + ' часов">' +
+              '<rect x="' + (padL + i * step).toFixed(1) + '" y="' + padT + '" width="' + step.toFixed(1) + '" height="' + plotH + '" fill="transparent"/>' +
+              '<rect class="bar" x="' + x.toFixed(1) + '" y="' + yPos.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hgt.toFixed(1) +
+              '" rx="5" fill="' + fill + '"/>' +
+              '<text x="' + (padL + i * step + step / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#8d85a8" font-family="Segoe UI, sans-serif">' +
+              String(p.year).slice(2) + "</text></g>");
+          });
+
+          if (a.avgYear > 0) {
+            parts.push('<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + avgY.toFixed(1) + '" y2="' + avgY.toFixed(1) +
+              '" stroke="rgba(94,231,195,0.45)" stroke-width="1" stroke-dasharray="4 4"/>');
+            parts.push('<text x="' + (W - padR) + '" y="' + (avgY - 6).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7fe3cd" font-family="Segoe UI, sans-serif">средний год</text>');
+          }
+          svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+          svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+          svg.innerHTML = parts.join("");
+
+          var readout = document.getElementById("map-readout");
+          function showYear(year) {
+            var p = a.years.filter(function (q) { return q.year === year; })[0];
+            if (!p) return;
+            var share = a.total ? Math.round((p.hours / a.total) * 100) : 0;
+            var verdict = p.hours === 0 ? "Ни одного часа." :
+              p.hours < a.avgYear * GAP_SHARE ? "Провал — сессия, армия, работа или просто пауза." :
+              p.hours >= a.peak.hours ? "Самый насыщенный год." : "Активный год.";
+            var top = a.sorted.map(function (g) {
+              return { title: g.title, h: (g.byYear && g.byYear[String(year)]) || 0 };
+            }).sort(function (x, y) { return y.h - x.h; })[0];
+            readout.innerHTML = "<b>" + year + "</b> · " + fmtNum(p.hours) + " " + plural(Math.round(p.hours), "час", "часа", "часов") +
+              " (" + share + "% от всего) · " + verdict +
+              (top && top.h > 0 ? " Больше всего — <b>" + top.title + "</b> (" + fmtNum(top.h) + " ч)." : "");
+          }
+          Array.prototype.forEach.call(svg.querySelectorAll(".year-bar"), function (g) {
+            var yr = Number(g.getAttribute("data-year"));
+            g.addEventListener("click", function () { showYear(yr); });
+            g.addEventListener("keydown", function (ev) {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                showYear(yr);
+              }
+            });
+          });
+        }
+
+        function renderAbandoned(a) {
+          var n = a.abandoned.length;
+          document.getElementById("abandon-num").textContent = String(n);
+          document.getElementById("abandon-unit").textContent = plural(n, "игра", "игры", "игр");
+          var neverText = (state.source === "live" && a.neverPlayed > 0)
+            ? " Ещё <b>" + a.neverPlayed + " " + plural(a.neverPlayed, "игра", "игры", "игр") + "</b> вообще ни разу не запускали."
+            : "";
+          document.getElementById("abandon-text").innerHTML = (n === 0
+            ? "Ни одной брошенной игры на паре часов."
+            : "Вы бросили <b>" + n + " " + plural(n, "игру", "игры", "игр") + "</b> на " +
+              ABANDONED_MAX_HOURS + " " + plural(ABANDONED_MAX_HOURS, "часе", "часах", "часах") + ". Так делают <b>" +
+              ABANDONED_PEER_PCT + "%</b> игроков.") + neverText;
+          var lane = document.getElementById("pct-lane");
+          var on = Math.round((ABANDONED_PEER_PCT / 100) * 20);
+          var dots = [];
+          for (var i = 0; i < 20; i++) dots.push('<span class="dot' + (i < on ? " on" : "") + '"></span>');
+          lane.innerHTML = dots.join("");
+          document.getElementById("abandon-caveat").textContent =
+            "Брошенная: ≤" + ABANDONED_MAX_HOURS + " ч и не запускалась больше " + ABANDONED_IDLE_MONTHS +
+            " мес. 71% — внешний ориентир, а не ваша статистика." +
+            (state.source === "live" ? " Часы взяты из Steam без округления вверх." : "");
+        }
+
+        function artFor(appid, kind) {
+          var art = appid && state.art ? state.art[appid] : null;
+          if (!art) return "";
+          if (kind === "grid") return art.grid || "";
+          if (kind === "header") return art.header || "";
+          return art.grid || art.header || art.capsule || "";
+        }
+        function artImg(url, title, cls) {
+          if (!url) return "";
+          return '<img class="' + (cls || "") + '" src="/api/art?url=' + encodeURIComponent(url) + '" alt="Обложка ' + escapeHtml(title) + '" loading="lazy" referrerpolicy="no-referrer">';
+        }
+        function renderTop(a) {
+          var box = document.getElementById("top-games");
+          var top = a.sorted.slice(0, 5);
+          var max = top.length ? top[0].hours : 1;
+          box.innerHTML = top.map(function (g) {
+            return '<div class="game-row">' + tile(g.title, g.appid) +
+              '<div style="min-width:0">' +
+              '<div class="game-name" title="' + escapeHtml(g.title) + '">' + escapeHtml(g.title) + "</div>" +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round((g.hours / max) * 100) + '%"></div></div>' +
+              '<div class="game-sub">' + Math.round((g.hours / a.total) * 100) + "% всего · " + (g.genres && g.genres.length ? escapeHtml(g.genres[0]) + " · " : "") + g.firstPlayed.getFullYear() + "–" + g.lastPlayed.getFullYear() + "</div>" +
+              "</div><span class=\"game-hours\">" + fmtNum(g.hours) + " ч</span></div>";
+          }).join("");
+        }
+
+        function renderGaps(a) {
+          var list = document.getElementById("gap-list");
+          var gapYears = a.gaps.filter(function (p) { return p.hours > 0 || p.year < CURRENT_YEAR; });
+          var titleEl = document.getElementById("gaps-title");
+          if (gapYears.length) {
+            titleEl.textContent = gapYears.length + " " + plural(gapYears.length, "провал", "провала", "провалов") + " за " + a.spanYears + " лет";
+            list.innerHTML = gapYears.slice(0, 6).map(function (p) {
+              return '<div class="gap-item"><span><b>' + p.year + "</b> — " + fmtNum(p.hours) + " " +
+                plural(Math.round(p.hours), "час", "часа", "часов") + ", это " + Math.round((p.hours / Math.max(1, a.avgYear)) * 100) + "% от среднего года.</span></div>";
+            }).join("");
+          } else {
+            titleEl.textContent = "Ровный темп";
+            list.innerHTML = '<div class="gap-item" style="background: rgba(94,231,195,0.06); border-color: rgba(94,231,195,0.2)"><span>Ни одного года ниже четверти среднего — играли стабильно.</span></div>';
+          }
+        }
+
+        function makeShareText(a) {
+          var sleep = Math.round(a.days);
+          return "Playback: " + a.spanYears + " " + plural(a.spanYears, "год", "года", "лет") + " в играх · " +
+            fmtNum(a.total) + " " + plural(a.total, "час", "часа", "часов") + " · " +
+            sleep + " " + plural(sleep, "день", "дня", "дней") + " без сна. " +
+            "Пожиратель времени — " + a.eater.title + " (" + fmtNum(a.eater.hours) + " ч). " +
+            "Брошено " + a.abandoned.length + " " + plural(a.abandoned.length, "игра", "игры", "игр") + " на 2 часах.";
+        }
+
+        function renderShare(a) {
+          document.getElementById("share-line").textContent =
+            "«" + a.spanYears + " лет, " + fmtNum(a.total) + " часов, " + Math.floor(a.days) + " дней без сна» — с этой фразы начинается и интерес, и желание поделиться.";
+          var note = document.getElementById("share-note");
+          var saved = safeLoad();
+          if (saved && saved.savedAt) {
+            note.textContent = "Последний сохранённый итог: " + new Date(saved.savedAt).toLocaleDateString("ru-RU") + ". Откройте снова, чтобы сравнить.";
+          } else {
+            note.textContent = "Playback — про итоги, а не привычку: возвращайтесь раз в месяц и в декабре.";
+          }
+        }
+
+        function renderMonthly(a) {
+          var saved = safeLoad();
+          var deltaEl = document.getElementById("monthly-delta");
+          var textEl = document.getElementById("monthly-text");
+          if (saved && typeof saved.hours === "number") {
+            var diff = a.total - saved.hours;
+            deltaEl.textContent = (diff >= 0 ? "+" : "−") + fmtNum(Math.abs(diff)) + " ч";
+            textEl.textContent = "С прошлого визита (" + new Date(saved.savedAt).toLocaleDateString("ru-RU") +
+              ") библиотека " + (diff >= 0 ? "выросла на " : "изменилась на ") + fmtNum(Math.abs(diff)) + " ч.";
+          } else {
+            deltaEl.textContent = "0 ч";
+            textEl.textContent = "Это первая сборка — запомним её как точку отсчёта. Следующий раз покажем разницу.";
+          }
+          document.getElementById("monthly-caveat").textContent =
+            "Мы не обещаем ежедневное удержание. «Пересчитать сейчас» сохраняет текущий итог локально (если браузер разрешает хранилище) и пересчитывает страницу.";
+        }
+
+        function renderCompare(a) {
+          document.getElementById("cmp-me").textContent = fmtNum(a.total) + " ч";
+          document.getElementById("cmp-me-sub").textContent = a.spanYears + " лет · " + a.count + " " + plural(a.count, "игра", "игры", "игр");
+          document.getElementById("compare-intro").textContent =
+            "Вставьте ссылку друга — бесплатно покажем, кто сыграл больше и кто начал раньше. Глубокая версия (общие игры, разница по годам) — платная.";
+
+          var f = state.friend;
+          var verdict = document.getElementById("compare-verdict");
+          if (!f) {
+            document.getElementById("cmp-friend").textContent = "—";
+            document.getElementById("cmp-friend-sub").textContent = "Вставьте ссылку друга";
+            verdict.textContent = "";
+            return;
+          }
+          var fa = analyze(f.games);
+          document.getElementById("cmp-friend").textContent = fmtNum(fa.total) + " ч";
+          document.getElementById("cmp-friend-sub").textContent = fa.spanYears + " лет · " + fa.count + " " + plural(fa.count, "игра", "игры", "игр");
+          var diff = Math.abs(a.total - fa.total);
+          var winner = a.total === fa.total ? null : a.total > fa.total ? "Вы" : "Друг";
+          var myTitles = {};
+          state.games.forEach(function (g) { myTitles[g.title] = true; });
+          var common = f.games.filter(function (g) { return myTitles[g.title]; }).length;
+          verdict.innerHTML = winner
+            ? "<b>" + winner + (winner === "Вы" ? " сыграли " : " сыграл ") + "на " + fmtNum(diff) + " " + plural(diff, "час", "часа", "часов") + " больше. " +
+              "Общих игр в библиотеках: " + common + "."
+            : "Полный паритет: " + fmtNum(diff) + " ч разницы.";
+        }
+
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+
+        // ---------- Flows ----------
+        var buildTimer = null;
+        function showStep(name) {
+          els.input.classList.toggle("hidden", name !== "input");
+          els.building.classList.toggle("hidden", name !== "building");
+          els.story.classList.toggle("hidden", name !== "story");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        var BUILD_MSGS = ["Разбираю библиотеку…", "Считаю годы и провалы…", "Ищу пожирателя времени…", "Собираю страницу…"];
+        function build(games, source, label) {
+          state.games = games;
+          state.source = source;
+          state.label = label;
+          state.friend = null;
+          showStep("building");
+          var i = 0;
+          var el = document.getElementById("build-text");
+          el.textContent = BUILD_MSGS[0];
+          clearInterval(buildTimer);
+          buildTimer = setInterval(function () {
+            i = (i + 1) % BUILD_MSGS.length;
+            el.textContent = BUILD_MSGS[i];
+          }, 420);
+          setTimeout(function () {
+            clearInterval(buildTimer);
+            var a = renderStory();
+            showStep("story");
+            if (source !== "live") {
+              try {
+                history.replaceState(null, "", "#chronicle=" + encodeURIComponent(source + ":" + label));
+              } catch (e) {}
+            }
+            return a;
+          }, 700);
+        }
+
+        // ---------- Live Steam modes ----------
+        // URL-параметр ?demo=1 форсирует демо; иначе пробуем сервер /api/library и откатываемся на демо.
+        var forceDemo = /(^|[?&])demo=1(&|$)/.test(location.search);
+
+        function steamFlow(url) {
+          var parsed = parseSteam(url);
+          var msg = els.steamMsg;
+          if (!parsed.ok) {
+            msg.textContent = parsed.error;
+            msg.classList.remove("ok");
+            els.steamUrl.setAttribute("aria-invalid", "true");
+            return;
+          }
+          els.steamUrl.setAttribute("aria-invalid", "false");
+          if (forceDemo) return demoFlow(parsed);
+          msg.textContent = "Запрашиваю Steam API…";
+          msg.classList.add("ok");
+          showStep("building");
+          document.getElementById("build-text").textContent = "Спрашиваю Steam…";
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+          fetch("/api/library", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ profile: url }),
+            signal: ctrl ? ctrl.signal : undefined
+          })
+            .then(function (res) {
+              return res.json().then(function (data) { return { status: res.status, data: data }; });
+            })
+            .then(function (out) {
+              if (timer) clearTimeout(timer);
+              if (out.status === 200 && out.data && out.data.ok) return applyLive(out.data, parsed);
+              var reason = (out.data && out.data.error) || "unknown";
+              if (reason === "steam_key_missing" || out.status === 404 || out.status === 501) {
+                msg.textContent = "Сервер без Steam API — показываю демо по seed. Реальный импорт включится, когда задан STEAM_API_KEY.";
+                return demoFlow(parsed);
+              }
+              msg.classList.remove("ok");
+              msg.textContent = (out.data && out.data.hint) || ("Не удалось получить данные: " + reason);
+              els.steamUrl.setAttribute("aria-invalid", "true");
+              document.getElementById("build-text").textContent = "";
+              showStep("input");
+            })
+            .catch(function () {
+              if (timer) clearTimeout(timer);
+              msg.textContent = "Сервер недоступен — показываю демо по seed.";
+              demoFlow(parsed);
+            });
+        }
+
+        function demoFlow(parsed) {
+          els.steamMsg.classList.add("ok");
+          els.steamMsg.textContent = "Демо по seed: " + parsed.label + ". Собираю…";
+          build(generateLibrary(parsed), "steam", parsed.label);
+        }
+
+        function applyLive(payload, parsed) {
+          var player = payload.profile || {};
+          var artMap = {};
+          (payload.art || []).forEach(function (a) {
+            artMap[a.appid] = a;
+          });
+          // Steam отдаёт только total часы (без дат по годам) — восстанавливаем годы
+          // детерминированно, по пропорции часов игры, и помечаем это в интерфейсе.
+          // Реальные данные Steam: часы и дату последнего запуска берём как есть.
+          // Чего Steam не отдаёт: дату первого запуска и часы по годам.
+          // Годы восстанавливаем детерминированно от даты создания аккаунта — это оценка, и она подписана в интерфейсе.
+          var accountStart = payload.profile && payload.profile.created
+            ? new Date(payload.profile.created * 1000)
+            : new Date(2014, 0, 1);
+          var games = (payload.games || []).map(function (g) {
+            var hours = ((g.playtime || 0) || (g.playtime_forever || 0)) / 60;
+            var r = rng(hashSeed("live:" + g.appid));
+            var lastPlayed = g.lastPlayed ? new Date(g.lastPlayed * 1000) : null;
+            var startYear = Math.min(accountStart.getFullYear(), CURRENT_YEAR);
+            var lastYear = lastPlayed ? Math.min(lastPlayed.getFullYear(), CURRENT_YEAR) : CURRENT_YEAR;
+            if (lastPlayed && lastPlayed.getFullYear() > CURRENT_YEAR) {
+              lastPlayed = new Date(CURRENT_YEAR, 11, 31);
+            }
+            // Игра не может занимать больше лет, чем прошло с создания аккаунта
+            var maxSpan = Math.max(0, lastYear - startYear);
+            var estimateSpan = hours >= 100 ? maxSpan
+              : hours >= 20 ? Math.min(maxSpan, Math.max(1, Math.round(hours / 15)))
+              : Math.min(maxSpan, 1);
+            var firstYear = Math.max(startYear, lastYear - estimateSpan);
+            var firstPlayed = new Date(firstYear, Math.floor(r() * 12), 4 + Math.floor(r() * 20));
+            if (lastPlayed && firstPlayed > lastPlayed) {
+              firstPlayed = new Date(Math.max(startYear, lastPlayed.getFullYear()), Math.max(0, lastPlayed.getMonth() - 1), 2);
+            }
+            var endYear = lastPlayed ? lastPlayed.getFullYear() : CURRENT_YEAR;
+            var byYear = {};
+            var span = Math.max(1, endYear - firstYear + 1);
+            // Первый и последний год могут быть неполными: аккаунт мог появиться в декабре,
+            // а последний запуск — в начале года. Тогда год получает долю по месяцам, а не полный вес.
+            var weights = {};
+            var weightSum = 0;
+            for (var yy = firstYear; yy <= endYear; yy++) {
+              var fromMonth = yy === startYear ? accountStart.getMonth() : 0;
+              var toMonth = lastPlayed && yy === lastPlayed.getFullYear() ? lastPlayed.getMonth() : 11;
+              var w = Math.max(0, toMonth - fromMonth + 1) / 12;
+              weights[yy] = w;
+              weightSum += w;
+            }
+            if (weightSum <= 0) { weightSum = 1; weights[endYear] = 1; }
+            for (var y2 = firstYear; y2 <= endYear; y2++) {
+              byYear[String(y2)] = hours > 0 ? hours * (weights[y2] / weightSum) : 0;
+            }
+            var art = artMap[g.appid] || {};
+            return {
+              title: g.title,
+              hours: hours,
+              appid: g.appid,
+              genres: art.genres || [],
+              firstPlayed: firstPlayed,
+              lastPlayed: lastPlayed || new Date(CURRENT_YEAR, 0, 1),
+              estimate: hours > 0,
+              neverPlayed: !lastPlayed,
+              byYear: byYear
+            };
+          });
+          state.art = artMap;
+          state.avatarUrl = player.avatar || "";
+          state.profile = player;
+          els.steamMsg.classList.add("ok");
+          els.steamMsg.textContent = "Получено игр: " + games.length + " · профиль " + (player.persona || parsed.label) + ".";
+          build(games, "live", player.persona || parsed.label);
+        }
+
+        function manualRows() {
+          return Array.prototype.slice.call(els.manualList.querySelectorAll(".manual-row"));
+        }
+        function addRow(values) {
+          var row = document.createElement("div");
+          row.className = "manual-row";
+          var name = values && values.title ? values.title : "";
+          var hours = values && values.hours ? String(values.hours) : "";
+          var date = values && values.date ? values.date : "";
+          row.innerHTML =
+            '<input class="m-name" type="text" placeholder="Название игры" aria-label="Название игры" value="' + escapeHtml(name) + '">' +
+            '<input class="m-hours" type="number" min="0" step="1" placeholder="Часы" aria-label="Часы" value="' + escapeHtml(hours) + '">' +
+            '<input class="m-date" type="month" aria-label="Первый запуск" value="' + escapeHtml(date) + '">' +
+            '<button class="row-del" type="button" aria-label="Удалить игру">×</button>';
+          els.manualList.appendChild(row);
+          row.querySelector(".row-del").addEventListener("click", function () {
+            row.remove();
+            updateManualTotals();
+          });
+          row.querySelectorAll("input").forEach(function (inp) {
+            inp.addEventListener("input", updateManualTotals);
+          });
+          updateManualTotals();
+        }
+        function updateManualTotals() {
+          var rows = manualRows();
+          var count = 0, hours = 0;
+          rows.forEach(function (r) {
+            var n = r.querySelector(".m-name").value.trim();
+            var h = Number(r.querySelector(".m-hours").value) || 0;
+            if (n && h > 0) { count++; hours += h; }
+          });
+          els.manualTotals.innerHTML = "Игр: <b>" + count + "</b> · Часов: <b>" + fmtNum(hours) + "</b>";
+        }
+
+        function manualFlow() {
+          var games = [];
+          var problems = [];
+          manualRows().forEach(function (r) {
+            var n = r.querySelector(".m-name").value.trim();
+            var h = Number(r.querySelector(".m-hours").value);
+            var d = r.querySelector(".m-date").value;
+            var okHours = isFinite(h) && h > 0;
+            var hasDate = /^\d{4}-\d{2}$/.test(d);
+            if (!n && !okHours) return;
+            if (!n) { problems.push("У одной из строк нет названия."); return; }
+            if (!okHours) { problems.push("У игры «" + n + "» часы должны быть больше нуля."); return; }
+            if (!hasDate) { problems.push("Укажите первый запуск для «" + n + "» в формате месяц/год."); return; }
+            var parts = d.split("-");
+            var fy = Number(parts[0]), fm = Number(parts[1]) - 1;
+            if (fy < 1990 || fy > CURRENT_YEAR) {
+              problems.push("У «" + n + "» некорректный год: допустим 1990–" + CURRENT_YEAR + ".");
+              return;
+            }
+            var lastYear = Math.min(CURRENT_YEAR, fy + Math.max(0, Math.round(h / 120) - (h > 400 ? 1 : 0)));
+            var last = new Date(lastYear, Math.min(11, fm + 2), 14);
+            games.push({
+              title: n,
+              hours: Math.round(h),
+              firstPlayed: new Date(fy, fm, 12),
+              lastPlayed: last > new Date() ? new Date() : last,
+              byYear: (function () {
+                var o = {};
+                var total = Math.max(1, lastYear - fy + 1);
+                for (var yy = fy; yy <= lastYear; yy++) o[String(yy)] = (h * (0.6 + 0.8 * ((yy - fy) / total))) / (total * 1.0);
+                return o;
+              })()
+            });
+          });
+          var msg = els.manualMsg;
+          if (problems.length) {
+            msg.textContent = problems.join(" ");
+            msg.classList.remove("ok");
+            return;
+          }
+          var totalRows = manualRows().length;
+          if (games.length < 2) {
+            msg.textContent = totalRows <= 1
+              ? "Добавьте хотя бы две игры — Playback нужен масштаб."
+              : "Проверьте строки: заполнены не все поля.";
+            msg.classList.remove("ok");
+            return;
+          }
+          msg.textContent = "";
+          msg.classList.add("ok");
+          build(games, "manual", "");
+        }
+
+        // ---------- Modal ----------
+        function openModal(html) {
+          els.modal.innerHTML = html;
+          els.backdrop.hidden = false;
+          var first = els.modal.querySelector("button, input");
+          if (first) first.focus();
+          document.body.style.overflow = "hidden";
+        }
+        function closeModal() {
+          els.backdrop.hidden = true;
+          els.modal.innerHTML = "";
+          document.body.style.overflow = "";
+        }
+
+        var checkSvg = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        function paywall(kind) {
+          var a = analyze(state.games);
+          var cfg = {
+            report: {
+              title: "Полный отчёт за все игры",
+              lead: "299 ₽ один раз, без подписки. Все годы, все игры, провалы и пики — в одном документе.",
+              items: [
+                "Все " + a.count + " " + plural(a.count, "игра", "игры", "игр") + " с часами и годами",
+                fmtNum(a.total) + " " + plural(a.total, "час", "часа", "часов") + " в подробной разбивке по годам",
+                "Где именно пришлись провалы: " + (a.gaps.length || "нет") + " " + plural(a.gaps.length, "год", "года", "лет"),
+                "Сохранение и печать отчёта (PDF через печать браузера)"
+              ]
+            },
+            social: {
+              title: "Картинка для соцсетей",
+              lead: "129 ₽ за одну картинку, вариант к вертикальному формату — 199 ₽.",
+              items: [
+                "Открытка с главной фразой: «" + a.spanYears + " лет, " + fmtNum(a.total) + " часов»",
+                "Плитки игр без чужих обложек — рисуем свою графику",
+                "Печать в PDF и сохранение в галерею"
+              ]
+            },
+            combine: {
+              title: "Глубокая версия сравнения",
+              lead: "149 ₽ один раз. Общие игры, разница по годам, у кого раньше старт.",
+              items: [
+                "Общие игры и кто в них больше провёл",
+                "Годы с перевесом: кто сыграл больше",
+                "Совпадение вкусов в процентах"
+              ]
+            }
+          };
+          var c = cfg[kind] || cfg.report;
+          openModal(
+            "<h3>" + c.title + "</h3><p>" + c.lead + "</p>" +
+            '<ul class="modal-list">' + c.items.map(function (t) { return "<li>" + checkSvg + "<span>" + t + "</span></li>"; }).join("") + "</ul>" +
+            '<div class="modal-box">Демонстрация оплаты. Платёжный провайдер в этой локальной версии не подключён: деньги не списываются, заказ никуда не уходит.' +
+            (kind === "report" ? " Полный отчёт доступен после оплаты в боевой версии." : "") + "</div>" +
+            '<div class="modal-foot">' +
+            (kind === "report" ? '<button class="primary" type="button" data-do="print-report">Демо-разблокировать и отчёт</button>' : "") +
+            (kind === "social" ? '<button class="primary" type="button" data-do="print-poster">Демо-разблокировать и картинку/PDF</button>' : "") +
+            (kind === "combine" ? '<button class="primary" type="button" data-do="deep">Демо-разблокировать</button>' : "") +
+            '<button class="secondary" type="button" data-do="close">Закрыть</button></div>' +
+            '<p class="tiny">Одна покупка — без подписки. Люди не платят за такое каждый месяц, и мы не притворяемся, что это иначе.</p>'
+          );
+        }
+
+        function openShareCard() {
+          var a = analyze(state.games);
+          var text = makeShareText(a);
+          openModal(
+            "<h3>Открытка для соцсетей</h3>" +
+            "<p>Вертикальный формат 9:16 — под сторис. Это демо-превью без оплаты; в боевой версии — 129 ₽ за карточку, 199 ₽ за вертикальный вариант.</p>" +
+            '<div class="poster" style="margin: 16px auto; width: min(240px, 100%); aspect-ratio: 9 / 16; border-radius: 18px; background: linear-gradient(165deg, #2a2346, #120f1e); border: 1px solid #3a3258; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;">' +
+            '<div style="position: absolute; inset: auto -30% -35% -30%; height: 60%; background: radial-gradient(circle, rgba(180,135,255,0.35), transparent 70%);"></div>' +
+            '<div style="font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #b487ff;">Playback</div>' +
+            "<div>" +
+            '<div style="font-size: 2.1rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em;">' + fmtNum(a.total) + "</div>" +
+            '<div style="font-size: 0.8rem; color: #a39bbd; margin-bottom: 10px;">часов в играх</div>' +
+            '<div style="font-size: 1rem; font-weight: 600; line-height: 1.3;">' + a.spanYears + " лет · " + Math.floor(a.days) + " дней без сна</div>" +
+            "</div>" +
+            '<div style="font-size: 0.72rem; color: #6f6889;">' + escapeHtml(a.eater.title) + " — " + fmtNum(a.eater.hours) + " ч</div>" +
+            "</div>" +
+            '<div class="modal-box">' + escapeHtml(text) + "</div>" +
+            '<div class="modal-foot"><button class="primary" type="button" data-do="copy-share">Скопировать текст</button>' +
+            '<button class="secondary" type="button" data-do="print">Печать / PDF</button>' +
+            '<button class="secondary" type="button" data-do="close">Закрыть</button></div>' +
+            '<p class="tiny">Обложки не используются: плитки и графика нарисованы нами, чтобы не нарушать права на арты.</p>'
+          );
+        }
+
+        function toast(text) {
+          var t = document.getElementById("toast");
+          t.textContent = text;
+          t.classList.add("show");
+          clearTimeout(toast._t);
+          toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+        }
+
+        function copyText(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+          }
+          return Promise.resolve(legacyCopy(text));
+        }
+        function legacyCopy(text) {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            return ok;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        // ---------- Events ----------
+        document.getElementById("tab-steam").addEventListener("click", function () {
+          selectTab("steam");
+        });
+        document.getElementById("tab-manual").addEventListener("click", function () {
+          selectTab("manual");
+        });
+        function selectTab(which) {
+          var isSteam = which === "steam";
+          document.getElementById("tab-steam").setAttribute("aria-selected", String(isSteam));
+          document.getElementById("tab-manual").setAttribute("aria-selected", String(!isSteam));
+          document.getElementById("pane-steam").classList.toggle("hidden", !isSteam);
+          document.getElementById("pane-manual").classList.toggle("hidden", isSteam);
+        }
+
+        document.getElementById("btn-steam").addEventListener("click", function () {
+          steamFlow(els.steamUrl.value);
+        });
+        els.steamUrl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") steamFlow(els.steamUrl.value);
+        });
+        els.steamUrl.addEventListener("input", function () {
+          els.steamUrl.setAttribute("aria-invalid", "false");
+          els.steamMsg.textContent = "";
+        });
+        document.getElementById("btn-example").addEventListener("click", function () {
+          els.steamUrl.value = "";
+          els.steamUrl.setAttribute("aria-invalid", "false");
+          els.steamMsg.textContent = "Пример: 11 лет, 2 340 часов, Dota 2 на 1 120. Собираю…";
+          els.steamMsg.classList.add("ok");
+          build(buildExampleLibrary(), "steam", "пример");
+        });
+
+        document.getElementById("btn-add-row").addEventListener("click", function () {
+          addRow(null);
+        });
+        document.getElementById("btn-manual").addEventListener("click", manualFlow);
+
+        document.getElementById("btn-copy").addEventListener("click", function () {
+          var a = analyze(state.games);
+          copyText(makeShareText(a)).then(function (ok) {
+            toast(ok ? "Итог скопирован — можно вставить в чат или соцсети." : "Браузер не дал скопировать. Текст виден в карточке «Открытка».");
+          });
+        });
+
+        document.getElementById("btn-share-card").addEventListener("click", openShareCard);
+
+        document.getElementById("btn-full-report").addEventListener("click", function () {
+          paywall("report");
+        });
+
+        document.getElementById("btn-deep-compare").addEventListener("click", function () {
+          if (!state.friend) {
+            toast("Сначала вставьте ссылку друга — базовое сравнение бесплатно.");
+            return;
+          }
+          paywall("combine");
+        });
+
+        document.getElementById("btn-top-games").addEventListener("click", function () {
+          var a = analyze(state.games);
+          var rows = a.sorted.map(function (g) {
+            return "<li>" + checkSvg + "<span><b>" + escapeHtml(g.title) + "</b> — " + fmtNum(g.hours) + " ч · с " +
+              g.firstPlayed.getFullYear() + " года</span></li>";
+          }).join("");
+          openModal('<h3>Все игры</h3><p>' + a.count + " " + plural(a.count, "игра", "игры", "игр") +
+            " · " + fmtNum(a.total) + " ч</p><ul class=\"modal-list\">" + rows +
+            "</ul><div class=\"modal-foot\"><button class=\"secondary\" type=\"button\" data-do=\"close\">Закрыть</button></div>");
+        });
+
+        document.getElementById("btn-recalc").addEventListener("click", function () {
+          var a = analyze(state.games);
+          var ok = safeSave({ hours: a.total, savedAt: new Date().toISOString() });
+          renderMonthly(a);
+          toast(ok ? "Точка отсчёта сохранена. Следующий визит покажет разницу." : "Хранилище недоступно — разницу сохранить нельзя, но страница пересчитана.");
+        });
+
+        document.getElementById("btn-friend").addEventListener("click", function () {
+          var input = document.getElementById("friend-url");
+          var parsed = parseSteam(input.value);
+          if (!parsed.ok) {
+            toast(parsed.error);
+            input.setAttribute("aria-invalid", "true");
+            return;
+          }
+          input.setAttribute("aria-invalid", "false");
+          state.friend = { games: generateLibrary(parsed), label: parsed.label };
+          renderCompare(analyze(state.games));
+          document.getElementById("compare-verdict").insertAdjacentHTML("beforeend",
+            ' <span class="hint">Друг: ' + escapeHtml(parsed.label) + ". Демо-данные по seed.</span>");
+        });
+
+        document.getElementById("btn-restart").addEventListener("click", function () {
+          state.games = [];
+          state.art = {};
+          state.avatarUrl = "";
+          state.profile = null;
+          state.friend = null;
+          document.getElementById("friend-url").value = "";
+          document.getElementById("steam-msg").textContent = "";
+          document.getElementById("manual-msg").textContent = "";
+          showStep("input");
+        });
+
+        els.backdrop.addEventListener("click", function (e) {
+          if (e.target === els.backdrop) closeModal();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !els.backdrop.hidden) closeModal();
+        });
+        els.modal.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-do]");
+          if (!btn) return;
+          var act = btn.getAttribute("data-do");
+          if (act === "close") closeModal();
+          if (act === "print" || act === "print-report" || act === "print-poster") {
+            closeModal();
+            toast("Открываю печать: выберите «Сохранить как PDF».");
+            setTimeout(function () { window.print(); }, 350);
+          }
+          if (act === "copy-share") {
+            var a = analyze(state.games);
+            copyText(makeShareText(a)).then(function (ok) {
+              toast(ok ? "Текст скопирован." : "Скопировать не удалось — выделите текст вручную.");
+            });
+          }
+          if (act === "deep") {
+            closeModal();
+            toast("Демо: глубокая версия открылась бы в боевой сборке.");
+          }
+        });
+
+        // ---------- Init ----------
+        fetch("/api/health")
+          .then(function (r) { return r.json(); })
+          .then(function (h) {
+            var live = !!(h && h.steamKey);
+            var note = document.querySelector("#pane-steam .note span");
+            if (!note) return;
+            note.innerHTML = live
+              ? "Подключён Steam Web API: библиотека и часы берутся из вашего открытого профиля. Обложки игр — из открытой базы SteamGridDB и Steam CDN через прокси сервера (картинки не хранятся у нас). Импорт кэшируется на сервере, чтобы не упираться в лимиты Steam."
+              : "Это демонстрационная версия: на сервере не задан STEAM_API_KEY, поэтому библиотека и часы по ссылке генерируются по seed, и ни один запрос не уходит в Steam. Задайте STEAM_API_KEY в переменных окружения — включится реальный импорт. Обложки — цветные плитки либо Steam CDN/SteamGridDB через прокси.";
+          })
+          .catch(function () {});
+
+        addRow({ title: "", hours: "", date: "" });
+        addRow({ title: "", hours: "", date: "" });
+        addRow({ title: "", hours: "", date: "" });
+        updateManualTotals();
+
+        if (location.hash.indexOf("#chronicle=") === 0) {
+          try {
+            var payload = decodeURIComponent(location.hash.slice("#chronicle=".length));
+            var sep = payload.indexOf(":");
+            var src = payload.slice(0, sep);
+            var val = payload.slice(sep + 1);
+            if (src === "steam" && val) {
+              steamFlow(val);
+            }
+          } catch (e) {}
+        }
+      })();
+    </script>
+  </body>
+</html>

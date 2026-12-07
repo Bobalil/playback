@@ -242,7 +242,7 @@ async function enrichArt(items) {
 }
 
 async function proxyArt(res, remoteUrl) {
-  if (!/^https:\/\/(store\.steampowered\.com|shared\.steamstatic\.com|cdn\.cloudflare\.steamstatic\.com|cdn2\.steamgriddb\.com|cdn3\.steamgriddb\.com)\//i.test(remoteUrl)) {
+    if (!/^https:\/\/(store\.steampowered\.com|shared\.steamstatic\.com|shared\.akamai\.steamstatic\.com|cdn\.akamai\.steamstatic\.com|cdn\.cloudflare\.steamstatic\.com|media\.steampowered\.com|cdn2\.steamgriddb\.com|cdn3\.steamgriddb\.com)\//i.test(remoteUrl)) {
     return sendJson(res, 400, { error: "host_not_allowed" });
   }
   const cached = artCache.get(remoteUrl);

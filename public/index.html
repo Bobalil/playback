@@ -1,10 +1,16 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="«Playback» — твоя жизнь в играх: годы, часы и игры, собранные в одну страницу." />
     <title>Playback — твоя жизнь в играх</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/brand/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#120f1e" />
     <style>
       :root {
         --bg: #0c0b14;
@@ -95,15 +101,16 @@
       .brand-mark {
         width: 34px;
         height: 34px;
-        border-radius: 11px;
-        background: conic-gradient(from 210deg, #b487ff, #5ee7c3, #ffb86b, #ff6b8b, #b487ff);
+        border-radius: 10px;
+        background: #1b1630;
         display: grid;
         place-items: center;
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+        overflow: hidden;
       }
       .brand-mark svg {
-        width: 18px;
-        height: 18px;
+        width: 30px;
+        height: 30px;
+        display: block;
       }
       .brand small {
         display: block;
@@ -1104,8 +1111,20 @@
       <header class="top">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 16.5 9 10l3.4 4 3.1-6 4.5 8.5" stroke="#140f26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <svg viewBox="60 60 280 280" fill="none">
+              <defs>
+                <linearGradient id="brandGrad" gradientUnits="userSpaceOnUse" x1="108" y1="96" x2="292" y2="304">
+                  <stop offset="0%" stop-color="#d5c0ff" />
+                  <stop offset="45%" stop-color="#b487ff" />
+                  <stop offset="100%" stop-color="#7a4fd4" />
+                </linearGradient>
+              </defs>
+              <rect x="60" y="60" width="280" height="280" fill="#1b1630" />
+              <circle cx="200" cy="200" r="96" fill="none" stroke="#2a2347" stroke-width="26" />
+              <path d="M200 104 a96 96 0 1 1 -96 96" fill="none" stroke="url(#brandGrad)" stroke-width="26" stroke-linecap="round" />
+              <rect x="172" y="178" width="15" height="34" rx="7" fill="url(#brandGrad)" />
+              <rect x="193" y="158" width="15" height="54" rx="7" fill="url(#brandGrad)" />
+              <rect x="214" y="184" width="15" height="28" rx="7" fill="url(#brandGrad)" />
             </svg>
           </span>
           <span>Playback<small>твоя жизнь в играх</small></span>

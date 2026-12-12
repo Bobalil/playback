@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Playback — циферблат лет">
+  <defs>
+    <linearGradient id="h3a" gradientUnits="userSpaceOnUse" x1="108" y1="96" x2="292" y2="304">
+      <stop offset="0%" stop-color="#d5c0ff"/>
+      <stop offset="45%" stop-color="#b487ff"/>
+      <stop offset="100%" stop-color="#7a4fd4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="400" fill="#120f1e"/>
+  <rect x="60" y="60" width="280" height="280" rx="76" fill="#1b1630"/>
+
+  <circle cx="200" cy="200" r="96" fill="none" stroke="#2a2347" stroke-width="26"/>
+
+  <path d="M200 104 a96 96 0 1 1 -96 96" fill="none"
+        stroke="url(#h3a)" stroke-width="26" stroke-linecap="round"/>
+
+  <g fill="url(#h3a)">
+    <rect x="172" y="178" width="15" height="34" rx="7"/>
+    <rect x="193" y="158" width="15" height="54" rx="7"/>
+    <rect x="214" y="184" width="15" height="28" rx="7"/>
+  </g>
+  <rect x="172" y="222" width="57" height="7" rx="3.5" fill="#f2eeff" opacity="0.45"/>
+</svg>

@@ -1002,7 +1002,386 @@
         display: none !important;
       }
 
-      /* print / poster */
+      /* facts */
+      .facts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .fact {
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 11px 13px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .fact-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .fact-value {
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-top: 4px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      .fact-note {
+        font-size: 0.79rem;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      /* deep compare */
+      .cmp-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+        margin-top: 10px;
+      }
+      .cmp-table th,
+      .cmp-table td {
+        padding: 7px 8px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      .cmp-table th {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--dim);
+        font-weight: 600;
+      }
+      .cmp-table td.num,
+      .cmp-table th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .cmp-wrap {
+        max-height: 46vh;
+        overflow: auto;
+        margin-top: 8px;
+      }
+      .cmp-lead {
+        color: var(--accent-2);
+        font-weight: 700;
+      }
+      .deep-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+        margin: 14px 0 4px;
+      }
+      .part-title {
+        margin-top: 16px;
+        font-size: 0.74rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+
+      /* themes */
+      html[data-theme="light"] {
+        --bg: #f5f2fb;
+        --bg-soft: #ffffff;
+        --card: #ffffff;
+        --card-2: #fbf9ff;
+        --line: #dcd4ef;
+        --text: #1a1530;
+        --muted: #575079;
+        --dim: #7b7496;
+        --accent: #7a4fd4;
+        --accent-2: #0e9c85;
+        --warm: #b96a1c;
+        --hot: #c62f52;
+        --ok: #0e9c85;
+        --shadow: 0 18px 50px -28px rgba(80, 40, 150, 0.3);
+        color-scheme: light;
+      }
+      html[data-theme="light"] body {
+        background:
+          radial-gradient(900px 520px at 12% -8%, rgba(180, 135, 255, 0.16), transparent 62%),
+          radial-gradient(800px 480px at 96% 4%, rgba(94, 231, 195, 0.12), transparent 60%),
+          var(--bg);
+      }
+      html[data-theme="light"] .panel,
+      html[data-theme="light"] .card {
+        background: #ffffff;
+      }
+      html[data-theme="light"] .card.hero-card {
+        background: linear-gradient(160deg, #ffffff, #f1ecff);
+      }
+      html[data-theme="light"] input[type="text"] {
+        background: #ffffff;
+      }
+      html[data-theme="light"] .tabs {
+        background: #ece7fa;
+      }
+      html[data-theme="light"] .tab[aria-selected="true"] {
+        background: #ffffff;
+      }
+      html[data-theme="light"] .big-stat .num {
+        background: linear-gradient(120deg, #3a2a70, #7a4fd4 60%, #0e9c85);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      html[data-theme="light"] .headline b {
+        color: #5b34b5;
+      }
+      html[data-theme="light"] .ghost-btn,
+      html[data-theme="light"] .secondary,
+      html[data-theme="light"] .chip,
+      html[data-theme="light"] .fact,
+      html[data-theme="light"] .side,
+      html[data-theme="light"] .map-readout {
+        background: #f7f4ff;
+      }
+      html[data-theme="light"] .modal {
+        background: linear-gradient(170deg, #ffffff, #f3eeff);
+        border-color: #d6cdee;
+        box-shadow: 0 40px 90px -30px rgba(60, 30, 120, 0.35);
+      }
+      html[data-theme="light"] .modal-list li {
+        color: #3c3558;
+      }
+      html[data-theme="light"] .modal-box {
+        background: #f4f0ff;
+        border-color: #c9bfe8;
+      }
+      html[data-theme="light"] .note {
+        color: #7a5418;
+      }
+      html[data-theme="light"] .price-tag {
+        color: #5b34b5;
+        background: rgba(122, 79, 212, 0.14);
+      }
+      html[data-theme="light"] .building {
+        background: rgba(245, 242, 251, 0.95);
+      }
+      html[data-theme="light"] .toast {
+        background: #2a2342;
+        color: #f2eefb;
+      }
+      html[data-theme="contrast"] {
+        --bg: #000000;
+        --bg-soft: #0a0a0a;
+        --card: #0b0b0b;
+        --card-2: #111111;
+        --line: #6b6b6b;
+        --text: #ffffff;
+        --muted: #d8d8d8;
+        --dim: #b0b0b0;
+        --accent: #ffe14d;
+        --accent-2: #35e0ff;
+        --warm: #ffb86b;
+        --hot: #ff7d95;
+        --ok: #35e0ff;
+        --shadow: none;
+        color-scheme: dark;
+      }
+      html[data-theme="contrast"] body {
+        background: #000000;
+      }
+      html[data-theme="contrast"] .panel,
+      html[data-theme="contrast"] .card,
+      html[data-theme="contrast"] .card.hero-card {
+        background: #0b0b0b;
+      }
+      html[data-theme="contrast"] .big-stat .num {
+        background: linear-gradient(120deg, #ffffff, #ffe14d);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      html[data-theme="contrast"] .headline b {
+        color: #ffe14d;
+      }
+      html[data-theme="contrast"] .modal,
+      html[data-theme="contrast"] .toast,
+      html[data-theme="contrast"] .side,
+      html[data-theme="contrast"] .map-readout,
+      html[data-theme="contrast"] .modal-box {
+        background: #0d0d0d;
+        border-color: #6b6b6b;
+      }
+      html[data-theme="contrast"] .modal-list li {
+        color: #ffffff;
+      }
+
+      /* ---------- Report page ---------- */
+      .rp-bar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .rp-bar-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .rp-bar-actions .secondary,
+      .rp-bar-actions .ghost-btn {
+        padding: 9px 14px;
+        font-size: 0.82rem;
+      }
+      .rp-table-wrap {
+        overflow-x: auto;
+        margin-top: 12px;
+      }
+      .rp-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+      .rp-table th,
+      .rp-table td {
+        text-align: left;
+        padding: 7px 8px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      .rp-table th {
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--dim);
+        font-weight: 600;
+        border-bottom-color: var(--dim);
+        white-space: nowrap;
+      }
+      .rp-table td.num,
+      .rp-table th.num {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .rp-table tr {
+        break-inside: avoid;
+      }
+      .rp-table tr.rp-dim td {
+        color: var(--dim);
+      }
+      .rp-tag {
+        display: inline-block;
+        font-size: 0.68rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .rp-tag.peak {
+        color: #d6c2ff;
+        border-color: rgba(180, 135, 255, 0.45);
+        background: rgba(180, 135, 255, 0.12);
+      }
+      .rp-tag.gap {
+        color: #ffb4c2;
+        border-color: rgba(255, 107, 139, 0.4);
+        background: rgba(255, 107, 139, 0.1);
+      }
+      .rp-tag.never {
+        color: #ffd6a1;
+        border-color: rgba(255, 184, 107, 0.35);
+        background: rgba(255, 184, 107, 0.08);
+      }
+      .rp-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 12px;
+      }
+      .rp-name {
+        font-size: 0.82rem;
+        color: var(--muted);
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line);
+      }
+      .rp-name b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .rp-foot-caveat {
+        margin-top: 16px;
+      }
+      html[data-theme="light"] .rp-name {
+        background: #f7f4ff;
+      }
+      @media print {
+        body.report-open .top,
+        body.report-open .rp-bar,
+        body.report-open #step-input,
+        body.report-open #step-story,
+        body.report-open #step-building,
+        body.report-open .backdrop,
+        body.report-open .toast {
+          display: none !important;
+        }
+        body.report-open .shell {
+          max-width: none;
+          padding: 0;
+        }
+        body.report-open .card {
+          break-inside: auto;
+        }
+        body.report-open .card.hero-card {
+          background: #fff !important;
+        }
+        body.report-open .bento {
+          grid-template-columns: 1fr 1fr;
+        }
+        body.report-open .card.span2,
+        body.report-open .card.span3,
+        body.report-open .card.span4 {
+          grid-column: span 1;
+        }
+        body.report-open .card.span6 {
+          grid-column: span 2;
+        }
+        body.report-open .rp-table {
+          font-size: 9.5pt;
+        }
+        body.report-open .rp-table th,
+        body.report-open .rp-table td {
+          border-bottom-color: #bbb;
+          color: #111;
+        }
+        body.report-open .rp-table th {
+          font-size: 8pt;
+          border-bottom-color: #555;
+          color: #333;
+        }
+        body.report-open .rp-table tr.rp-dim td {
+          color: #444;
+        }
+        body.report-open .rp-table thead {
+          display: table-header-group;
+        }
+        body.report-open .rp-name,
+        body.report-open .rp-tag {
+          border-color: #999;
+          color: #222;
+          background: transparent !important;
+        }
+        body.report-open .gap-item {
+          background: transparent !important;
+          border-color: #bbb !important;
+          color: #222;
+        }
+        @page {
+          margin: 14mm 12mm;
+        }
+      }
+
+      /* print / poster */      /* print / poster */
       @media print {
         body {
           background: #fff;
@@ -1126,6 +1505,7 @@
           <span>Playback<small>твоя жизнь в играх</small></span>
         </div>
         <div class="top-actions">
+          <button class="ghost-btn" id="btn-theme" type="button" aria-label="Сменить тему">Тема: тёмная</button>
           <button class="ghost-btn" id="btn-restart" type="button">Начать заново</button>
         </div>
       </header>
@@ -1303,6 +1683,14 @@
             <p class="caveat">Провал — год, где сыграно меньше 25% от вашего среднего года.</p>
           </article>
 
+          <!-- FACTS -->
+          <article class="card span6" id="facts-card">
+            <div class="card-kicker">Факты о вас</div>
+            <h3>Что ещё говорит библиотека</h3>
+            <div class="facts-grid" id="facts-list"></div>
+            <p class="caveat" id="facts-caveat"></p>
+          </article>
+
           <!-- SHARE + MONTHLY + COMPARE -->
           <article class="card span3">
             <div class="card-kicker">Поделиться и вернуться</div>
@@ -1310,12 +1698,14 @@
             <p class="body-text" id="share-line"></p>
             <div class="actions">
               <button class="secondary primary price-btn" id="btn-share-card" type="button">
-                Картинка для соцсетей <span class="price-tag">129 ₽</span>
+                Картинка для соцсетей <span class="price-tag">29 ₽</span>
               </button>
               <button class="secondary price-btn" id="btn-full-report" type="button">
-                Полный отчёт за все годы <span class="price-tag">299 ₽</span>
+                Полный отчёт за все годы <span class="price-tag">99 ₽</span>
               </button>
               <button class="secondary" id="btn-copy" type="button">Скопировать итог</button>
+              <button class="secondary" id="btn-export-csv" type="button">Скачать CSV</button>
+              <button class="secondary" id="btn-export-json" type="button">Скачать JSON</button>
             </div>
             <p class="share-note" id="share-note"></p>
           </article>
@@ -1355,11 +1745,30 @@
             <p class="verdict" id="compare-verdict"></p>
             <div class="actions">
               <button class="secondary price-btn" id="btn-deep-compare" type="button">
-                Глубокая версия сравнения <span class="price-tag">149 ₽</span>
+                Глубокая версия сравнения <span class="price-tag">99 ₽</span>
               </button>
             </div>
           </article>
         </div>
+      </section>
+
+      <!-- ================= REPORT ================= -->
+      <section id="step-report" class="hidden" aria-labelledby="report-title">
+        <div class="rp-bar">
+          <div class="who">
+            <div class="avatar" id="report-avatar" aria-hidden="true">PB</div>
+            <div style="min-width: 0">
+              <h2 id="report-title">Полный отчёт</h2>
+              <p class="meta" id="report-meta"></p>
+            </div>
+          </div>
+          <div class="rp-bar-actions">
+            <button class="secondary" id="btn-report-back" type="button">← Назад к хронике</button>
+            <button class="secondary" id="btn-report-copy" type="button">Скопировать текст</button>
+            <button class="ghost-btn" id="btn-report-print" type="button">Печать / PDF</button>
+          </div>
+        </div>
+        <div id="report-root"></div>
       </section>
     </div>
 
@@ -1379,16 +1788,17 @@
         var ABANDONED_IDLE_MONTHS = 12; // our threshold: not launched in a year
         var ABANDONED_PEER_PCT = 71; // from brief: reference stat, not computed
         var GAP_SHARE = 0.25; // our rule for a "провал" year
-        var PRICE_REPORT = 299;
-        var PRICE_PICTURE = 129;
-        var PRICE_SOCIAL = 199;
-        var PRICE_DEEP_COMPARE = 149;
+        var PRICE_REPORT = 99;
+        var PRICE_PICTURE = 29;
+        var PRICE_SOCIAL = 29;
+        var PRICE_DEEP_COMPARE = 99;
         var MONTHLY_HINT_DAYS = 30;
 
         var els = {
           input: document.getElementById("step-input"),
           building: document.getElementById("step-building"),
           story: document.getElementById("step-story"),
+          report: document.getElementById("step-report"),
           steamUrl: document.getElementById("steam-url"),
           steamMsg: document.getElementById("steam-msg"),
           manualList: document.getElementById("manual-list"),
@@ -1923,6 +2333,7 @@
           renderAbandoned(a);
           renderTop(a);
           renderGaps(a);
+          renderFacts(a);
           renderShare(a);
           renderMonthly(a);
           renderCompare(a);
@@ -2084,24 +2495,44 @@
           var saved = safeLoad();
           var deltaEl = document.getElementById("monthly-delta");
           var textEl = document.getElementById("monthly-text");
+          var caveatEl = document.getElementById("monthly-caveat");
           if (saved && typeof saved.hours === "number") {
             var diff = a.total - saved.hours;
-            deltaEl.textContent = (diff >= 0 ? "+" : "−") + fmtNum(Math.abs(diff)) + " ч";
-            textEl.textContent = "С прошлого визита (" + new Date(saved.savedAt).toLocaleDateString("ru-RU") +
-              ") библиотека " + (diff >= 0 ? "выросла на " : "изменилась на ") + fmtNum(Math.abs(diff)) + " ч.";
+            var days = saved.savedAt ? Math.max(0, Math.round((Date.now() - new Date(saved.savedAt).getTime()) / 86400000)) : 0;
+            var sign = diff > 0 ? "+" : diff < 0 ? "−" : "";
+            deltaEl.textContent = sign + fmtNum(Math.abs(diff)) + " ч";
+            var when = saved.savedAt ? new Date(saved.savedAt).toLocaleDateString("ru-RU") : "—";
+            var parts = [];
+            parts.push("С прошлого замера (" + when + (days ? ", " + days + " " + plural(days, "день", "дня", "дней") + " назад" : "") + ") " +
+              (diff > 0 ? "прибавилось " : diff < 0 ? "убавилось " : "без изменений") + (diff !== 0 ? " " + fmtNum(Math.abs(diff)) + " ч" : "") + ".");
+            if (typeof saved.count === "number" && saved.count !== a.count) {
+              var dc = a.count - saved.count;
+              parts.push("Игр: " + (dc > 0 ? "+" : "−") + Math.abs(dc) + ".");
+            }
+            if (saved.top && a.eater && saved.top !== a.eater.title) {
+              parts.push("Главная игра сменилась: " + saved.top + " → " + a.eater.title + ".");
+            }
+            var hist = Array.isArray(saved.history) ? saved.history : [];
+            if (hist.length) {
+              var first = hist[0];
+              parts.push("Первый замер — " + new Date(first.savedAt).toLocaleDateString("ru-RU") + ": " + fmtNum(first.hours) + " ч; замеров: " + (hist.length + 1) + ".");
+            }
+            textEl.textContent = parts.join(" ");
           } else {
             deltaEl.textContent = "0 ч";
-            textEl.textContent = "Это первая сборка — запомним её как точку отсчёта. Следующий раз покажем разницу.";
+            textEl.textContent = "Это первая сборка — сохранили её как точку отсчёта. В следующий визит покажем, что изменилось.";
           }
-          document.getElementById("monthly-caveat").textContent =
-            "Мы не обещаем ежедневное удержание. «Пересчитать сейчас» сохраняет текущий итог локально (если браузер разрешает хранилище) и пересчитывает страницу.";
+          if (caveatEl) {
+            caveatEl.textContent =
+              "Мы не обещаем ежедневное удержание. «Пересчитать сейчас» сохраняет текущий итог локально (если браузер разрешает хранилище) и запоминает прошлый замер.";
+          }
         }
 
         function renderCompare(a) {
           document.getElementById("cmp-me").textContent = fmtNum(a.total) + " ч";
           document.getElementById("cmp-me-sub").textContent = a.spanYears + " лет · " + a.count + " " + plural(a.count, "игра", "игры", "игр");
           document.getElementById("compare-intro").textContent =
-            "Вставьте ссылку друга — бесплатно покажем, кто сыграл больше и кто начал раньше. Глубокая версия (общие игры, разница по годам) — платная.";
+            "Вставьте ссылку друга — бесплатно покажем, кто сыграл больше и у кого сколько игр. Глубокая версия (общие игры, перевес по годам, совпадение вкусов) — платная.";
 
           var f = state.friend;
           var verdict = document.getElementById("compare-verdict");
@@ -2131,12 +2562,232 @@
           });
         }
 
+        // ---------- Facts about you ----------
+        function topGameInYear(a, year) {
+          var best = null, bestH = 0;
+          a.sorted.forEach(function (g) {
+            var h = (g.byYear && g.byYear[String(year)]) || 0;
+            if (h > bestH) { bestH = h; best = g; }
+          });
+          return bestH > 0 ? { title: best.title, hours: bestH } : null;
+        }
+
+        function collectFacts(a) {
+          var facts = [];
+          if (!a || !a.count) return facts;
+
+          if (a.firstGame) {
+            var fgDate = a.firstGame.firstPlayed;
+            facts.push({
+              label: "Самая старая игра",
+              value: a.firstGame.title,
+              note: MONTHS_NOM[fgDate.getMonth()] + " " + fgDate.getFullYear() + " · " + fmtNum(a.firstGame.hours) + " ч"
+            });
+          }
+
+          var comeback = null, comebackGap = 0;
+          a.sorted.forEach(function (g) {
+            if (g.neverPlayed || g.hours < 5) return;
+            var gap = (g.lastPlayed.getFullYear() - g.firstPlayed.getFullYear()) +
+              (g.lastPlayed.getMonth() - g.firstPlayed.getMonth()) / 12;
+            if (gap > comebackGap) { comebackGap = gap; comeback = g; }
+          });
+          if (comeback && comebackGap >= 1.5) {
+            var gy = Math.round(comebackGap);
+            facts.push({
+              label: "Игра-возвращение",
+              value: comeback.title,
+              note: "от первого запуска до последнего — " + gy + " " + plural(gy, "год", "года", "лет") + " · " + fmtNum(comeback.hours) + " ч"
+            });
+          }
+
+          var genreTotals = {};
+          state.games.forEach(function (g) {
+            if (!g.genres || !g.genres.length || g.hours <= 0) return;
+            var share = g.hours / g.genres.length;
+            g.genres.forEach(function (name) { genreTotals[name] = (genreTotals[name] || 0) + share; });
+          });
+          var genreTop = Object.keys(genreTotals).sort(function (x, y) { return genreTotals[y] - genreTotals[x]; })[0];
+          if (genreTop) {
+            facts.push({
+              label: "Любимый жанр",
+              value: genreTop,
+              note: fmtNum(Math.round(genreTotals[genreTop])) + " ч у игр этого жанра"
+            });
+          }
+
+          var daysSince = Math.max(1, Math.ceil((Date.now() - a.start.getTime()) / 86400000));
+          facts.push({
+            label: "В среднем за день",
+            value: (Math.round((a.total / daysSince) * 10) / 10).toFixed(1).replace(".", ",") + " ч",
+            note: "за " + fmtNum(daysSince) + " " + plural(daysSince, "день", "дня", "дней") + " с первой игры"
+          });
+
+          var shareEater = a.total ? Math.round((a.eater.hours / a.total) * 100) : 0;
+          facts.push({
+            label: "Доля главной игры",
+            value: shareEater + "%",
+            note: a.eater.title + " — " + fmtNum(a.eater.hours) + " ч"
+          });
+
+          facts.push({
+            label: "Средняя игра",
+            value: fmtNum(a.total / a.count) + " ч",
+            note: "на одну из " + a.count + " " + plural(a.count, "игры", "игр", "игр")
+          });
+
+          if (a.peak && a.peak.hours > 0) {
+            facts.push({
+              label: "Самый насыщенный год",
+              value: String(a.peak.year),
+              note: fmtNum(a.peak.hours) + " ч — " + Math.round((a.peak.hours / a.total) * 100) + "% всего времени"
+            });
+          }
+
+          var yearRow = a.years.filter(function (p) { return p.year === CURRENT_YEAR; })[0];
+          if (yearRow) {
+            var topNow = topGameInYear(a, CURRENT_YEAR);
+            facts.push({
+              label: "Итог " + CURRENT_YEAR,
+              value: fmtNum(yearRow.hours) + " ч",
+              note: topNow ? "больше всего — " + topNow.title + " (" + fmtNum(topNow.hours) + " ч)" : "пока без запусков"
+            });
+          }
+
+          return facts;
+        }
+
+        function renderFacts(a) {
+          var box = document.getElementById("facts-list");
+          if (!box) return;
+          var facts = collectFacts(a);
+          box.innerHTML = facts.map(function (f) {
+            return '<div class="fact"><div class="fact-label">' + escapeHtml(f.label) + '</div><div class="fact-value">' + escapeHtml(f.value) + "</div>" +
+              (f.note ? '<div class="fact-note">' + escapeHtml(f.note) + "</div>" : "") + "</div>";
+          }).join("");
+          var caveat = document.getElementById("facts-caveat");
+          if (caveat) {
+            caveat.textContent = "Всё посчитано из тех же данных. «Самый насыщенный год» и первый запуск в живом режиме — оценка по часам, а не даты Steam.";
+          }
+        }
+
+        // ---------- Dynamics: snapshots ----------
+        function saveSnapshot(a) {
+          var prev = safeLoad();
+          var history = (prev && Array.isArray(prev.history)) ? prev.history.slice(-11) : [];
+          if (prev && typeof prev.hours === "number") {
+            history.push({ hours: prev.hours, savedAt: prev.savedAt, count: prev.count, top: prev.top });
+          }
+          var snap = {
+            hours: a.total,
+            savedAt: new Date().toISOString(),
+            count: a.count,
+            top: a.eater ? a.eater.title : "",
+            history: history
+          };
+          return safeSave(snap);
+        }
+
+        // ---------- Export ----------
+        function downloadBlob(blob, filename) {
+          try {
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement("a");
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+            return true;
+          } catch (e) {
+            toast("Браузер не дал скачать файл.");
+            return false;
+          }
+        }
+
+        function fileBase() {
+          var base = String(state.label || "playback").toLowerCase()
+            .replace(/[^a-z0-9а-яё]+/gi, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+          return base || "playback";
+        }
+
+        function exportCsv() {
+          var a = analyze(state.games);
+          var rows = [["Игра", "Часы", "Доля, %", "Первый запуск (год)", "Последний запуск (год)", "Не запускалась"]];
+          a.sorted.forEach(function (g) {
+            rows.push([
+              g.title,
+              String(Math.round(g.hours * 10) / 10).replace(".", ","),
+              String(Math.round((g.hours / a.total) * 1000) / 10).replace(".", ","),
+              g.neverPlayed ? "" : g.firstPlayed.getFullYear(),
+              g.neverPlayed ? "" : g.lastPlayed.getFullYear(),
+              g.neverPlayed ? "да" : ""
+            ]);
+          });
+          var csv = "\uFEFF" + rows.map(function (r) {
+            return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(";");
+          }).join("\r\n");
+          downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), "playback-" + fileBase() + "-games.csv");
+          toast("CSV сохранён.");
+        }
+
+        function exportJson() {
+          var a = analyze(state.games);
+          var data = {
+            app: "Playback",
+            exportedAt: new Date().toISOString(),
+            label: state.label,
+            source: state.source,
+            totalHours: a.total,
+            yearsSpan: a.spanYears,
+            gamesCount: a.count,
+            abandoned: a.abandoned.length,
+            years: a.years,
+            facts: collectFacts(a),
+            games: a.sorted.map(function (g) {
+              return {
+                title: g.title,
+                hours: Math.round(g.hours * 10) / 10,
+                share: Math.round((g.hours / a.total) * 1000) / 10,
+                firstPlayed: g.neverPlayed ? null : g.firstPlayed.getFullYear(),
+                lastPlayed: g.neverPlayed ? null : g.lastPlayed.getFullYear(),
+                neverPlayed: !!g.neverPlayed,
+                estimate: !!g.estimate
+              };
+            })
+          };
+          downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" }),
+            "playback-" + fileBase() + ".json");
+          toast("JSON сохранён.");
+        }
+
+        // ---------- Themes ----------
+        var THEMES = ["dark", "light", "contrast"];
+        var THEME_LABELS = { dark: "тёмная", light: "светлая", contrast: "контрастная" };
+        function getTheme() {
+          try { return window.localStorage.getItem("playback.theme.v1") || "dark"; } catch (e) { return "dark"; }
+        }
+        function applyTheme(name) {
+          if (THEMES.indexOf(name) === -1) name = "dark";
+          document.documentElement.setAttribute("data-theme", name);
+          var btn = document.getElementById("btn-theme");
+          if (btn) btn.textContent = "Тема: " + THEME_LABELS[name];
+          try { window.localStorage.setItem("playback.theme.v1", name); } catch (e) {}
+        }
+        function cycleTheme() {
+          var cur = getTheme();
+          var next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+          applyTheme(next);
+        }
+
         // ---------- Flows ----------
         var buildTimer = null;
         function showStep(name) {
           els.input.classList.toggle("hidden", name !== "input");
           els.building.classList.toggle("hidden", name !== "building");
           els.story.classList.toggle("hidden", name !== "story");
+          if (els.report) els.report.classList.toggle("hidden", name !== "report");
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -2158,6 +2809,10 @@
           setTimeout(function () {
             clearInterval(buildTimer);
             var a = renderStory();
+            if (!safeLoad()) {
+              saveSnapshot(a);
+              renderMonthly(a);
+            }
             showStep("story");
             if (source !== "live") {
               try {
@@ -2225,7 +2880,7 @@
           build(generateLibrary(parsed), "steam", parsed.label);
         }
 
-        function applyLive(payload, parsed) {
+        function payloadToGames(payload) {
           var player = payload.profile || {};
           var artMap = {};
           (payload.art || []).forEach(function (a) {
@@ -2236,8 +2891,8 @@
           // Реальные данные Steam: часы и дату последнего запуска берём как есть.
           // Чего Steam не отдаёт: дату первого запуска и часы по годам.
           // Годы восстанавливаем детерминированно от даты создания аккаунта — это оценка, и она подписана в интерфейсе.
-          var accountStart = payload.profile && payload.profile.created
-            ? new Date(payload.profile.created * 1000)
+          var accountStart = player.created
+            ? new Date(player.created * 1000)
             : new Date(2014, 0, 1);
           var games = (payload.games || []).map(function (g) {
             var hours = ((g.playtime || 0) || (g.playtime_forever || 0)) / 60;
@@ -2260,7 +2915,6 @@
             }
             var endYear = lastPlayed ? lastPlayed.getFullYear() : CURRENT_YEAR;
             var byYear = {};
-            var span = Math.max(1, endYear - firstYear + 1);
             // Первый и последний год могут быть неполными: аккаунт мог появиться в декабре,
             // а последний запуск — в начале года. Тогда год получает долю по месяцам, а не полный вес.
             var weights = {};
@@ -2289,12 +2943,17 @@
               byYear: byYear
             };
           });
-          state.art = artMap;
-          state.avatarUrl = player.avatar || "";
-          state.profile = player;
+          return { games: games, artMap: artMap, player: player };
+        }
+
+        function applyLive(payload, parsed) {
+          var conv = payloadToGames(payload);
+          state.art = conv.artMap;
+          state.avatarUrl = conv.player.avatar || "";
+          state.profile = conv.player;
           els.steamMsg.classList.add("ok");
-          els.steamMsg.textContent = "Получено игр: " + games.length + " · профиль " + (player.persona || parsed.label) + ".";
-          build(games, "live", player.persona || parsed.label);
+          els.steamMsg.textContent = "Получено игр: " + conv.games.length + " · профиль " + (conv.player.persona || parsed.label) + ".";
+          build(conv.games, "live", conv.player.persona || parsed.label);
         }
 
         function manualRows() {
@@ -2406,26 +3065,26 @@
           var cfg = {
             report: {
               title: "Полный отчёт за все игры",
-              lead: "299 ₽ один раз, без подписки. Все годы, все игры, провалы и пики — в одном документе.",
+              lead: "99 ₽ один раз, без подписки. Отдельный документ: все годы, все игры, провалы, пики и факты о вас.",
               items: [
                 "Все " + a.count + " " + plural(a.count, "игра", "игры", "игр") + " с часами и годами",
                 fmtNum(a.total) + " " + plural(a.total, "час", "часа", "часов") + " в подробной разбивке по годам",
                 "Где именно пришлись провалы: " + (a.gaps.length || "нет") + " " + plural(a.gaps.length, "год", "года", "лет"),
-                "Сохранение и печать отчёта (PDF через печать браузера)"
+                "Отдельная страница-документ: читать на экране, а печать или PDF — кнопкой на ней"
               ]
             },
             social: {
-              title: "Картинка для соцсетей",
-              lead: "129 ₽ за одну картинку, вариант к вертикальному формату — 199 ₽.",
+              title: "Картинка для соцсетей — PNG",
+              lead: "29 ₽ за вариант: вертикальная 1080×1920 для сторис или горизонтальная 1200×630 для ленты.",
               items: [
                 "Открытка с главной фразой: «" + a.spanYears + " лет, " + fmtNum(a.total) + " часов»",
-                "Плитки игр без чужих обложек — рисуем свою графику",
-                "Печать в PDF и сохранение в галерею"
+                "Готовая графика на canvas: годы, топ-игра, без чужих обложек",
+                "Настоящий PNG-файл, сохранение одним нажатием"
               ]
             },
             combine: {
               title: "Глубокая версия сравнения",
-              lead: "149 ₽ один раз. Общие игры, разница по годам, у кого раньше старт.",
+              lead: "99 ₽ один раз. Общие игры, разница по годам, у кого раньше старт.",
               items: [
                 "Общие игры и кто в них больше провёл",
                 "Годы с перевесом: кто сыграл больше",
@@ -2440,35 +3099,489 @@
             '<div class="modal-box">Демонстрация оплаты. Платёжный провайдер в этой локальной версии не подключён: деньги не списываются, заказ никуда не уходит.' +
             (kind === "report" ? " Полный отчёт доступен после оплаты в боевой версии." : "") + "</div>" +
             '<div class="modal-foot">' +
-            (kind === "report" ? '<button class="primary" type="button" data-do="print-report">Демо-разблокировать и отчёт</button>' : "") +
-            (kind === "social" ? '<button class="primary" type="button" data-do="print-poster">Демо-разблокировать и картинку/PDF</button>' : "") +
-            (kind === "combine" ? '<button class="primary" type="button" data-do="deep">Демо-разблокировать</button>' : "") +
+            (kind === "report" ? '<button class="primary" type="button" data-do="print-report">Демо-разблокировать и открыть отчёт</button>' : "") +
+            (kind === "social" ? '<button class="primary" type="button" data-do="open-social">Демо-разблокировать картинку (PNG)</button>' : "") +
+            (kind === "combine" ? '<button class="primary" type="button" data-do="deep">Демо-разблокировать сравнение</button>' : "") +
             '<button class="secondary" type="button" data-do="close">Закрыть</button></div>' +
             '<p class="tiny">Одна покупка — без подписки. Люди не платят за такое каждый месяц, и мы не притворяемся, что это иначе.</p>'
           );
         }
 
+        // ---------- Real report (print document) ----------
+        function fmtDateRu(d) {
+          return d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+        }
+        function hoursText(h) {
+          if (h > 0 && h < 10) return (Math.round(h * 10) / 10).toString().replace(".", ",");
+          return fmtNum(h);
+        }
+        function reportSourceLabel() {
+          if (state.source === "live") {
+            return "Steam Web API (открытый профиль)" +
+              (state.profile && state.profile.created ? " · аккаунт создан " + new Date(state.profile.created * 1000).getFullYear() : "");
+          }
+          if (state.source === "manual") return "ручной ввод";
+          return "демонстрационный пример (не Steam)";
+        }
+        function reportStat(value, label) {
+          return '<div class="rp-stat"><b>' + escapeHtml(value) + "</b><span>" + escapeHtml(label) + "</span></div>";
+        }
+
+        function makeReportHtml(a) {
+          var facts = collectFacts(a);
+          var sleepDays = Math.floor(a.days);
+          var neverPlayed = a.sorted.filter(function (g) { return g.neverPlayed; });
+          var isLive = state.source === "live";
+          var html = [];
+          html.push('<div class="bento">');
+
+          html.push('<article class="card hero-card">' +
+            '<div class="card-kicker">Полный отчёт за все годы</div>' +
+            '<div class="big-stat"><span class="num">' + fmtNum(a.total) + '</span><span class="unit">' + plural(a.total, "час", "часа", "часов") + ' в играх</span></div>' +
+            '<p class="headline"><b>' + escapeHtml(state.label || "Игрок") + '</b> играет <b>' + a.spanYears + ' ' + plural(a.spanYears, "год", "года", "лет") +
+            '</b>. За это время — <b>' + fmtNum(a.total) + ' ' + plural(a.total, "час", "часа", "часов") + '</b>, или <b>' + fmtNum(sleepDays) + ' ' +
+            plural(sleepDays, "день", "дня", "дней") + '</b> подряд без сна.</p>' +
+            '<div class="hero-metrics">' +
+            '<div class="metric"><div class="v">' + a.startYear + '–' + a.years[a.years.length - 1].year + '</div><div class="l">охват лет</div></div>' +
+            '<div class="metric"><div class="v">' + a.count + '</div><div class="l">' + plural(a.count, "игра", "игры", "игр") + ' в библиотеке</div></div>' +
+            '<div class="metric"><div class="v">' + String(a.peak.year) + '</div><div class="l">пик — ' + fmtNum(a.peak.hours) + ' ч</div></div>' +
+            '<div class="metric"><div class="v">' + a.abandoned.length + (neverPlayed.length ? ' + ' + neverPlayed.length : '') + '</div><div class="l">брошено' + (neverPlayed.length ? " / ни разу не запускали" : "") + '</div></div>' +
+            '</div>' +
+            (isLive && state.profile && state.profile.created
+              ? '<p class="caveat">Аккаунт Steam создан ' + MONTHS_NOM[new Date(state.profile.created * 1000).getMonth()] + ' ' + new Date(state.profile.created * 1000).getFullYear() + '. Часы и дата последнего запуска — из Steam; дата первого запуска и распределение по годам — оценка.</p>'
+              : '<p class="caveat">' + (state.source === "manual" ? "Данные из ручного ввода; распределение по годам — оценка от первого запуска." : "Демонстрационный пример по seed, не связанный с реальным Steam-профилем.") + '</p>') +
+            '</article>');
+
+          html.push('<article class="card span6"><div class="card-kicker">Факты о вас</div><h3>Что ещё говорит библиотека</h3><div class="facts-grid">' +
+            facts.map(function (f) {
+              return '<div class="fact"><div class="fact-label">' + escapeHtml(f.label) + '</div><div class="fact-value">' + escapeHtml(f.value) + '</div>' +
+                (f.note ? '<div class="fact-note">' + escapeHtml(f.note) + '</div>' : '') + '</div>';
+            }).join("") +
+            '</div><p class="caveat">«Самый насыщенный год» и первый запуск в живом режиме — оценка по часам, а не точные даты Steam.</p></article>');
+
+          var yearRows = a.years.map(function (p) {
+            var share = a.total ? Math.round((p.hours / a.total) * 100) : 0;
+            var top = topGameInYear(a, p.year);
+            var isGap = p.hours < a.avgYear * GAP_SHARE;
+            var tag = p.hours === 0 ? '<span class="rp-tag gap">тишина</span>' : isGap ? '<span class="rp-tag gap">провал</span>' :
+              p.hours >= a.peak.hours ? '<span class="rp-tag peak">пик</span>' : '<span class="rp-tag">активный</span>';
+            return '<tr' + ((p.hours === 0 || isGap) ? ' class="rp-dim"' : '') + '><td><b>' + p.year + '</b></td><td class="num">' + fmtNum(p.hours) +
+              '</td><td class="num">' + share + '%</td><td>' + (top ? escapeHtml(top.title) + " — " + fmtNum(top.hours) + " ч" : "—") +
+              '</td><td>' + tag + '</td></tr>';
+          }).join("");
+          html.push('<article class="card span6"><div class="card-kicker">Годы</div><h3>Как шли годы</h3>' +
+            '<p class="body-text">Самый насыщенный — <b>' + a.peak.year + '</b> (' + fmtNum(a.peak.hours) + ' ' + plural(a.peak.hours, "час", "часа", "часов") +
+            '), средний год — ' + fmtNum(a.avgYear) + ' ч. Год считается провалом, если в нём меньше 25% от среднего.</p>' +
+            '<div class="rp-table-wrap"><table class="rp-table"><thead><tr><th>Год</th><th class="num">Часы</th><th class="num">Доля</th><th>Главная игра года</th><th>Характер</th></tr></thead><tbody>' +
+            yearRows + '</tbody></table></div></article>');
+
+          var trio = neverPlayed.length ? "span2" : "span3";
+          var gapYears = a.gaps.filter(function (p) { return p.hours > 0 || p.year < CURRENT_YEAR; });
+          var gapsHtml = gapYears.length
+            ? gapYears.slice(0, 8).map(function (p) {
+                return '<div class="gap-item"><span><b>' + p.year + '</b> — ' + fmtNum(p.hours) + ' ' + plural(Math.round(p.hours), "час", "часа", "часов") +
+                  ', это ' + Math.round((p.hours / Math.max(1, a.avgYear)) * 100) + '% от среднего года.</span></div>';
+              }).join("") + (gapYears.length > 8 ? '<p class="caveat">Показаны первые 8 из ' + gapYears.length + '.</p>' : "")
+            : '<div class="gap-item" style="background: rgba(94,231,195,0.06); border-color: rgba(94,231,195,0.2)"><span>Ни одного года ниже четверти среднего — играли стабильно.</span></div>';
+          html.push('<article class="card ' + trio + '"><div class="card-kicker">Провалы</div><h3>' +
+            (gapYears.length ? gapYears.length + ' ' + plural(gapYears.length, "провал", "провала", "провалов") + ' за ' + a.spanYears + ' ' + plural(a.spanYears, "год", "года", "лет") : "Ровный темп") +
+            '</h3><div class="gap-list">' + gapsHtml + '</div></article>');
+
+          var abSorted = a.abandoned.slice().sort(function (x, y) { return y.hours - x.hours; });
+          html.push('<article class="card ' + trio + '"><div class="card-kicker">Брошенные игры</div>' +
+            '<h3>' + (a.abandoned.length ? 'Брошено ' + a.abandoned.length + ' ' + plural(a.abandoned.length, "игра", "игры", "игр") : "Ни одной брошенной") + '</h3>' +
+            '<p class="body-text">Не больше ' + ABANDONED_MAX_HOURS + ' ' + plural(ABANDONED_MAX_HOURS, "час", "часа", "часов") + ' и не запускались больше ' + ABANDONED_IDLE_MONTHS + ' месяцев.</p>' +
+            (abSorted.length
+              ? '<div class="rp-list">' + abSorted.map(function (g) {
+                  return '<span class="rp-name"><b>' + escapeHtml(g.title) + '</b> · ' + hoursText(g.hours) + ' ч</span>';
+                }).join("") + '</div>'
+              : "") +
+            '</article>');
+
+          if (neverPlayed.length) {
+            html.push('<article class="card span2"><div class="card-kicker">Ни разу не запускались</div>' +
+              '<h3>' + neverPlayed.length + ' ' + plural(neverPlayed.length, "игра", "игры", "игр") + ' в библиотеке</h3>' +
+              '<div class="rp-list">' + neverPlayed.map(function (g) { return '<span class="rp-name">' + escapeHtml(g.title) + '</span>'; }).join("") + '</div></article>');
+          }
+
+          var gamesRows = a.sorted.map(function (g, i) {
+            var share = a.total ? Math.round((g.hours / a.total) * 1000) / 10 : 0;
+            var range = g.neverPlayed ? "—" : g.firstPlayed.getFullYear() + "–" + g.lastPlayed.getFullYear();
+            var note = g.neverPlayed ? '<span class="rp-tag never">не запускалась</span>' : (g.estimate && isLive ? '<span class="rp-tag">годы — оценка</span>' : "");
+            return '<tr' + (g.neverPlayed ? ' class="rp-dim"' : '') + '><td class="num">' + (i + 1) + '</td><td>' + escapeHtml(g.title) + '</td><td class="num">' + hoursText(g.hours) +
+              '</td><td class="num">' + String(share).replace(".", ",") + '%</td><td>' + range + '</td><td>' + note + '</td></tr>';
+          }).join("");
+          html.push('<article class="card span6"><div class="card-kicker">Все игры</div><h3>' + a.count + ' ' + plural(a.count, "игра", "игры", "игр") + ', отсортированы по часам</h3>' +
+            '<div class="rp-table-wrap"><table class="rp-table"><thead><tr><th class="num">№</th><th>Игра</th><th class="num">Часы</th><th class="num">Доля</th><th>Годы</th><th>Примечание</th></tr></thead><tbody>' +
+            gamesRows + '</tbody></table></div></article>');
+
+          html.push('</div>');
+          html.push('<p class="caveat rp-foot-caveat">' + (isLive
+            ? "Steam отдаёт только суммарные часы и дату последнего запуска. Дата первого запуска и распределение по годам — оценка; часы округлены до целого. "
+            : state.source === "manual"
+              ? "Отчёт собран из ваших ручных данных; распределение по годам — оценка от первого запуска. "
+              : "Демонстрационные данные по seed, не связанные с реальным Steam-профилем. ") +
+            "«Провал» — год ниже 25% от среднего; «брошенная» — не больше " + ABANDONED_MAX_HOURS + " ч и пауза больше " + ABANDONED_IDLE_MONTHS +
+            " мес. Playback не является сервисом Steam/Valve.</p>");
+          return html.join("");
+        }
+
+        function runReport() {
+          closeModal();
+          var a = analyze(state.games);
+          var root = document.getElementById("report-root");
+          var meta = document.getElementById("report-meta");
+          if (!root) return;
+          root.innerHTML = makeReportHtml(a);
+          if (meta) meta.textContent = (state.label || "игрок") + " · собран " + fmtDateRu(new Date()) + " · " + reportSourceLabel();
+          document.body.classList.add("report-open");
+          showStep("report");
+          toast("Полный отчёт открыт отдельной страницей. Печать или PDF — кнопкой сверху.");
+        }
+
+        function closeReport() {
+          document.body.classList.remove("report-open");
+          showStep("story");
+        }
+
+        // ---------- Real PNG poster (canvas) ----------
+        function roundRectPath(x, rx, ry, rw, rh, rr) {
+          x.beginPath();
+          x.moveTo(rx + rr, ry);
+          x.lineTo(rx + rw - rr, ry);
+          x.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rr);
+          x.lineTo(rx + rw, ry + rh - rr);
+          x.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rr, ry + rh);
+          x.lineTo(rx + rr, ry + rh);
+          x.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rr);
+          x.lineTo(rx, ry + rr);
+          x.quadraticCurveTo(rx, ry, rx + rr, ry);
+          x.closePath();
+        }
+        function fitCanvasFont(x, text, maxW, startSize, weight, family) {
+          var size = startSize;
+          var fam = family || "'Segoe UI', Arial, sans-serif";
+          x.font = weight + " " + size + "px " + fam;
+          while (size > 12 && x.measureText(text).width > maxW) {
+            size -= 2;
+            x.font = weight + " " + size + "px " + fam;
+          }
+          return size;
+        }
+        function clipCanvasText(x, text, maxW) {
+          var t = String(text);
+          if (x.measureText(t).width <= maxW) return t;
+          while (t.length > 1 && x.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+          return t.replace(/[\s.,;:—–-]+$/, "") + "…";
+        }
+
+        function drawPoster(a, mode) {
+          var story = mode === "story";
+          var W = story ? 1080 : 1200;
+          var H = story ? 1920 : 630;
+          var pad = story ? 86 : 64;
+          var FONT = "'Segoe UI', Arial, sans-serif";
+          var cv = document.createElement("canvas");
+          cv.width = W;
+          cv.height = H;
+          var x = cv.getContext("2d");
+
+          var bg = x.createLinearGradient(0, 0, W * 0.3, H);
+          bg.addColorStop(0, "#2b2349");
+          bg.addColorStop(0.55, "#171428");
+          bg.addColorStop(1, "#0f0c19");
+          x.fillStyle = bg;
+          x.fillRect(0, 0, W, H);
+
+          var glow = x.createRadialGradient(W * 0.86, H * 0.9, 10, W * 0.86, H * 0.9, story ? 820 : 520);
+          glow.addColorStop(0, "rgba(180,135,255,0.42)");
+          glow.addColorStop(1, "rgba(180,135,255,0)");
+          x.fillStyle = glow;
+          x.fillRect(0, 0, W, H);
+          var glow2 = x.createRadialGradient(W * 0.06, H * 0.05, 10, W * 0.06, H * 0.05, story ? 640 : 420);
+          glow2.addColorStop(0, "rgba(94,231,195,0.15)");
+          glow2.addColorStop(1, "rgba(94,231,195,0)");
+          x.fillStyle = glow2;
+          x.fillRect(0, 0, W, H);
+
+          // brand dial
+          var r = story ? 44 : 34;
+          var bx = pad + r, by = pad + r;
+          x.lineCap = "round";
+          x.lineWidth = r * 0.27;
+          x.strokeStyle = "#2a2347";
+          x.beginPath();
+          x.arc(bx, by, r * 0.86, 0, Math.PI * 2);
+          x.stroke();
+          var grad = x.createLinearGradient(bx - r, by - r, bx + r, by + r);
+          grad.addColorStop(0, "#d5c0ff");
+          grad.addColorStop(0.45, "#b487ff");
+          grad.addColorStop(1, "#7a4fd4");
+          x.strokeStyle = grad;
+          x.beginPath();
+          x.arc(bx, by, r * 0.86, -Math.PI / 2, Math.PI, false);
+          x.stroke();
+          [[-0.18, 0.32], [0.004, 0.52], [0.19, 0.26]].forEach(function (b) {
+            var bw = r * 0.15;
+            var bh = r * b[1];
+            var bxc = bx + r * b[0];
+            var bottom = by + r * 0.14;
+            roundRectPath(x, bxc - bw / 2, bottom - bh, bw, bh, bw / 2);
+            x.fillStyle = grad;
+            x.fill();
+          });
+          x.textAlign = "start";
+          x.fillStyle = "#b487ff";
+          x.font = "700 " + (story ? 34 : 28) + "px " + FONT;
+          x.fillText("PLAYBACK", bx + r + (story ? 26 : 20), by + (story ? 1 : 0));
+          x.fillStyle = "#8d85a8";
+          x.font = "600 " + (story ? 19 : 16) + "px " + FONT;
+          x.fillText("ТВОЯ ЖИЗНЬ В ИГРАХ", bx + r + (story ? 26 : 20), by + (story ? 31 : 26));
+
+          var sleepDays = Math.floor(a.days);
+          var yearsLine = a.spanYears + " " + plural(a.spanYears, "год", "года", "лет") + " в играх";
+          var sleepLine = fmtNum(sleepDays) + " " + plural(sleepDays, "день", "дня", "дней") + " подряд без сна";
+          var store = a.eater ? a.eater.title + " — " + fmtNum(a.eater.hours) + " ч" : "";
+          var totalText = fmtNum(a.total);
+          var chartX, chartY, chartW, chartH, labelY, labelSize;
+
+          if (story) {
+            fitCanvasFont(x, totalText, W - pad * 2, 230, "800", FONT);
+            x.fillStyle = "#f5f2ff";
+            x.fillText(totalText, pad - 6, 900);
+            x.fillStyle = "#a39bbd";
+            x.font = "500 48px " + FONT;
+            x.fillText("часов в играх", pad, 972);
+            fitCanvasFont(x, yearsLine, W - pad * 2, 58, "700", FONT);
+            x.fillStyle = "#f2eefb";
+            x.fillText(yearsLine, pad, 1100);
+            fitCanvasFont(x, "Это " + sleepLine, W - pad * 2, 46, "500", FONT);
+            x.fillStyle = "#c9c0e4";
+            x.fillText("Это " + sleepLine, pad, 1174);
+            x.fillStyle = "#b487ff";
+            x.font = "700 26px " + FONT;
+            x.fillText("ПОЖИРАТЕЛЬ ВРЕМЕНИ", pad, 1300);
+            fitCanvasFont(x, store, W - pad * 2, 50, "700", FONT);
+            x.fillStyle = "#f2eefb";
+            x.fillText(clipCanvasText(x, store, W - pad * 2), pad, 1368);
+            chartX = pad; chartW = W - pad * 2; chartY = 1440; chartH = 280; labelY = 1790; labelSize = 26;
+          } else {
+            var colW = 600;
+            fitCanvasFont(x, totalText, colW, 150, "800", FONT);
+            x.fillStyle = "#f5f2ff";
+            x.fillText(totalText, pad - 4, 322);
+            x.fillStyle = "#a39bbd";
+            x.font = "500 32px " + FONT;
+            x.fillText("часов в играх", pad, 372);
+            var wideLine = yearsLine + " · " + sleepLine;
+            fitCanvasFont(x, wideLine, colW, 34, "700", FONT);
+            x.fillStyle = "#f2eefb";
+            x.fillText(wideLine, pad, 452);
+            x.fillStyle = "#b487ff";
+            x.font = "700 18px " + FONT;
+            x.fillText("ПОЖИРАТЕЛЬ ВРЕМЕНИ", pad, 520);
+            fitCanvasFont(x, store, colW, 32, "600", FONT);
+            x.fillStyle = "#d6cdea";
+            x.fillText(clipCanvasText(x, store, colW), pad, 562);
+            chartX = 720; chartW = W - 720 - pad; chartY = 176; chartH = 260; labelY = 486; labelSize = 20;
+          }
+
+          var years = a.years;
+          var n = years.length;
+          if (n) {
+            var barGrad = x.createLinearGradient(0, chartY, 0, chartY + chartH);
+            barGrad.addColorStop(0, "#b487ff");
+            barGrad.addColorStop(1, "#6f45c9");
+            var maxH = Math.max.apply(null, years.map(function (p) { return p.hours; }).concat([1]));
+            var step = chartW / n;
+            var barW = Math.min(story ? 64 : 40, step * 0.58);
+            var labelEvery = step < labelSize * 2.8 ? 2 : 1;
+            for (var i = 0; i < n; i++) {
+              var p = years[i];
+              var hgt = p.hours > 0 ? Math.max(4, (p.hours / maxH) * chartH) : 4;
+              var bx0 = chartX + i * step + (step - barW) / 2;
+              var by0 = chartY + chartH - hgt;
+              if (p.hours === 0) x.fillStyle = "rgba(255,255,255,0.08)";
+              else if (p.hours < a.avgYear * GAP_SHARE) x.fillStyle = "#3d3560";
+              else x.fillStyle = barGrad;
+              roundRectPath(x, bx0, by0, barW, hgt, Math.min(6, barW / 2));
+              x.fill();
+              if (i % labelEvery === 0) {
+                x.fillStyle = "#8d85a8";
+                x.font = "500 " + labelSize + "px " + FONT;
+                x.textAlign = "center";
+                x.fillText(String(p.year), chartX + i * step + step / 2, labelY);
+                x.textAlign = "start";
+              }
+            }
+          }
+
+          x.fillStyle = "#7b7496";
+          x.font = "500 " + (story ? 26 : 18) + "px " + FONT;
+          x.fillText("Playback · твоя жизнь в играх", pad, H - (story ? 44 : 38));
+          if (story) {
+            x.textAlign = "right";
+            x.fillText(a.count + " " + plural(a.count, "игра", "игры", "игр") + " · " + fmtDateRu(new Date()), W - pad, H - 44);
+            x.textAlign = "start";
+          }
+          return cv;
+        }
+
+        function posterFileName(mode) {
+          return "playback-" + fileBase() + (mode === "story" ? "-story-1080x1920.png" : "-card-1200x630.png");
+        }
+        function downloadPoster(mode) {
+          var a = analyze(state.games);
+          var cv = drawPoster(a, mode);
+          var name = posterFileName(mode);
+          function fallback() {
+            try {
+              var link = document.createElement("a");
+              link.href = cv.toDataURL("image/png");
+              link.download = name;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              toast("PNG сохранён: " + name);
+            } catch (e) {
+              toast("Браузер не дал сохранить PNG.");
+            }
+          }
+          if (cv.toBlob) {
+            cv.toBlob(function (blob) {
+              if (!blob) { fallback(); return; }
+              downloadBlob(blob, name);
+              toast("PNG сохранён: " + name);
+            }, "image/png");
+          } else {
+            fallback();
+          }
+        }
+
+        // ---------- Deep compare (real friend library) ----------
+        function deepCompareData(a, fa, fGames) {
+          function norm(t) { return String(t || "").trim().toLowerCase().replace(/\s+/g, " "); }
+          var mine = {}, theirs = {};
+          state.games.forEach(function (g) {
+            if (g.hours <= 0) return;
+            var k = norm(g.title);
+            if (!mine[k]) mine[k] = { title: g.title, hours: 0 };
+            mine[k].hours += g.hours;
+          });
+          fGames.forEach(function (g) {
+            if (g.hours <= 0) return;
+            var k = norm(g.title);
+            if (!theirs[k]) theirs[k] = { title: g.title, hours: 0 };
+            theirs[k].hours += g.hours;
+          });
+          var common = [];
+          var dot = 0, na = 0, nb = 0;
+          Object.keys(mine).forEach(function (k) {
+            na += mine[k].hours * mine[k].hours;
+            if (theirs[k]) {
+              dot += mine[k].hours * theirs[k].hours;
+              common.push({ title: mine[k].title, mine: mine[k].hours, theirs: theirs[k].hours });
+            }
+          });
+          Object.keys(theirs).forEach(function (k) { nb += theirs[k].hours * theirs[k].hours; });
+          common.sort(function (p, q) { return (q.mine + q.theirs) - (p.mine + p.theirs); });
+          var match = (na > 0 && nb > 0) ? Math.round((dot / Math.sqrt(na * nb)) * 100) : 0;
+
+          function yearMap(games) {
+            var o = {};
+            games.forEach(function (g) {
+              Object.keys(g.byYear || {}).forEach(function (y) { o[y] = (o[y] || 0) + g.byYear[y]; });
+            });
+            return o;
+          }
+          var yMine = yearMap(state.games), yTheirs = yearMap(fGames);
+          var years = [];
+          for (var y = Math.min(a.startYear, fa.startYear); y <= CURRENT_YEAR; y++) {
+            years.push({ year: y, mine: Math.round(yMine[String(y)] || 0), theirs: Math.round(yTheirs[String(y)] || 0) });
+          }
+          return { common: common, match: match, years: years };
+        }
+
+        function openDeepCompare() {
+          if (!state.friend) {
+            toast("Сначала вставьте ссылку друга — базовое сравнение бесплатно.");
+            return;
+          }
+          var a = analyze(state.games);
+          var f = state.friend;
+          var fa = analyze(f.games);
+          var d = deepCompareData(a, fa, f.games);
+          var diff = a.total - fa.total;
+          var verdictLine = diff === 0 ? "Полный паритет по часам."
+            : (diff > 0 ? "Вы сыграли на " : "Друг сыграл на ") + fmtNum(Math.abs(diff)) + " " + plural(Math.abs(diff), "час", "часа", "часов") + " больше.";
+
+          var topCommon = d.common.slice(0, 20);
+          var commonRows = topCommon.map(function (c) {
+            var delta = c.mine - c.theirs;
+            var lead = delta === 0 ? "=" : delta > 0 ? "вы +" + fmtNum(Math.abs(delta)) : "друг +" + fmtNum(Math.abs(delta));
+            return "<tr><td>" + escapeHtml(c.title) + '</td><td class="num">' + hoursText(c.mine) + '</td><td class="num">' + hoursText(c.theirs) +
+              '</td><td class="num">' + lead + "</td></tr>";
+          }).join("");
+
+          var yearRows = d.years.map(function (p) {
+            var delta = p.mine - p.theirs;
+            var lead = delta === 0 ? "=" : delta > 0 ? "вы +" + fmtNum(Math.abs(delta)) : "друг +" + fmtNum(Math.abs(delta));
+            return "<tr><td><b>" + p.year + '</b></td><td class="num">' + fmtNum(p.mine) + '</td><td class="num">' + fmtNum(p.theirs) +
+              '</td><td class="num">' + lead + "</td></tr>";
+          }).join("");
+
+          var html = "<h3>Глубокая версия сравнения</h3>" +
+            "<p>" + verdictLine + " <b>" + escapeHtml(state.label || "Вы") + "</b> (" + fmtNum(a.total) + " ч) против <b>" +
+            escapeHtml(f.label || "друга") + "</b> (" + fmtNum(fa.total) + " ч).</p>" +
+            '<div class="deep-summary">' +
+            '<div class="fact"><div class="fact-label">Вы</div><div class="fact-value">' + fmtNum(a.total) + ' ч</div><div class="fact-note">' +
+            a.count + " " + plural(a.count, "игра", "игры", "игр") + " · " + a.spanYears + " " + plural(a.spanYears, "год", "года", "лет") + "</div></div>" +
+            '<div class="fact"><div class="fact-label">Друг</div><div class="fact-value">' + fmtNum(fa.total) + ' ч</div><div class="fact-note">' +
+            fa.count + " " + plural(fa.count, "игра", "игры", "игр") + " · " + fa.spanYears + " " + plural(fa.spanYears, "год", "года", "лет") + "</div></div>" +
+            '<div class="fact"><div class="fact-label">Общих игр</div><div class="fact-value">' + d.common.length + '</div><div class="fact-note">с ненулевыми часами у обоих</div></div>' +
+            '<div class="fact"><div class="fact-label">Совпадение вкусов</div><div class="fact-value">' + d.match + '%</div><div class="fact-note">косинус распределения часов по играм</div></div>' +
+            "</div>" +
+            '<div class="part-title">Общие игры — кто больше часов</div>' +
+            (d.common.length
+              ? '<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Игра</th><th class="num">Вы</th><th class="num">Друг</th><th class="num">Перевес</th></tr></thead><tbody>' +
+                commonRows + "</tbody></table></div>" +
+                (d.common.length > topCommon.length ? '<p class="tiny">Показаны первые ' + topCommon.length + " из " + d.common.length + " общих игр.</p>" : "")
+              : '<p class="cpm-lead">Общих игр по названиям не нашли — сравнили объёмы и годы.</p>') +
+            '<div class="part-title">По годам: у кого больше часов</div>' +
+            '<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Год</th><th class="num">Вы</th><th class="num">Друг</th><th class="num">Перевес</th></tr></thead><tbody>' +
+            yearRows + "</tbody></table></div>" +
+            '<div class="modal-foot"><button class="secondary" type="button" data-do="close">Закрыть</button></div>' +
+            '<p class="tiny">Совпадение вкусов — косинусная близость распределения часов; 100% — одинаковые пропорции. ' +
+            (f.demo ? "Друг показан демо-данными по seed." : "Библиотека друга получена через Steam API; годы у друга — оценка, как и у вас.") + "</p>";
+          openModal(html);
+        }
+
         function openShareCard() {
           var a = analyze(state.games);
           var text = makeShareText(a);
+          var storyUrl = "", wideUrl = "";
+          try {
+            storyUrl = drawPoster(a, "story").toDataURL("image/png");
+            wideUrl = drawPoster(a, "wide").toDataURL("image/png");
+          } catch (e) {
+            storyUrl = "";
+            wideUrl = "";
+          }
           openModal(
-            "<h3>Открытка для соцсетей</h3>" +
-            "<p>Вертикальный формат 9:16 — под сторис. Это демо-превью без оплаты; в боевой версии — 129 ₽ за карточку, 199 ₽ за вертикальный вариант.</p>" +
-            '<div class="poster" style="margin: 16px auto; width: min(240px, 100%); aspect-ratio: 9 / 16; border-radius: 18px; background: linear-gradient(165deg, #2a2346, #120f1e); border: 1px solid #3a3258; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;">' +
-            '<div style="position: absolute; inset: auto -30% -35% -30%; height: 60%; background: radial-gradient(circle, rgba(180,135,255,0.35), transparent 70%);"></div>' +
-            '<div style="font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #b487ff;">Playback</div>' +
-            "<div>" +
-            '<div style="font-size: 2.1rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em;">' + fmtNum(a.total) + "</div>" +
-            '<div style="font-size: 0.8rem; color: #a39bbd; margin-bottom: 10px;">часов в играх</div>' +
-            '<div style="font-size: 1rem; font-weight: 600; line-height: 1.3;">' + a.spanYears + " лет · " + Math.floor(a.days) + " дней без сна</div>" +
-            "</div>" +
-            '<div style="font-size: 0.72rem; color: #6f6889;">' + escapeHtml(a.eater.title) + " — " + fmtNum(a.eater.hours) + " ч</div>" +
+            "<h3>Картинка для соцсетей — настоящий PNG</h3>" +
+            "<p>Готовые PNG 1080×1920 для сторис и 1200×630 для ленты — скачиваются одним нажатием, без чужих обложек. Это демо-разблокировка: в боевой версии 29 ₽ за вариант.</p>" +
+            '<div style="display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; margin: 14px 0">' +
+            (storyUrl
+              ? '<img id="poster-story-preview" alt="Открытка 9:16, превью" src="' + storyUrl + '" style="width: min(170px, 34%); border-radius: 14px; border: 1px solid #3a3258; display: block" />' +
+                '<img id="poster-wide-preview" alt="Открытка 16:9, превью" src="' + wideUrl + '" style="flex: 1; min-width: 190px; border-radius: 14px; border: 1px solid #3a3258; display: block" />'
+              : "<p>Браузер не дал нарисовать картинку (canvas недоступен).</p>") +
             "</div>" +
             '<div class="modal-box">' + escapeHtml(text) + "</div>" +
-            '<div class="modal-foot"><button class="primary" type="button" data-do="copy-share">Скопировать текст</button>' +
-            '<button class="secondary" type="button" data-do="print">Печать / PDF</button>' +
+            '<div class="modal-foot"><button class="primary" type="button" data-do="poster-story">Скачать PNG 9:16</button>' +
+            '<button class="primary" type="button" data-do="poster-wide">Скачать PNG 16:9</button>' +
+            '<button class="secondary" type="button" data-do="copy-share">Скопировать текст</button>' +
             '<button class="secondary" type="button" data-do="close">Закрыть</button></div>' +
-            '<p class="tiny">Обложки не используются: плитки и графика нарисованы нами, чтобы не нарушать права на арты.</p>'
+            '<p class="tiny">Обложки не используются: графика и плитки нарисованы нами на canvas, чтобы не нарушать права на арты.</p>'
           );
         }
 
@@ -2548,7 +3661,24 @@
           });
         });
 
-        document.getElementById("btn-share-card").addEventListener("click", openShareCard);
+        document.getElementById("btn-share-card").addEventListener("click", function () {
+          paywall("social");
+        });
+
+        document.getElementById("btn-theme").addEventListener("click", cycleTheme);
+        document.getElementById("btn-report-back").addEventListener("click", closeReport);
+        document.getElementById("btn-report-print").addEventListener("click", function () {
+          try { window.print(); } catch (e) { toast("Браузер заблокировал печать."); }
+        });
+        document.getElementById("btn-report-copy").addEventListener("click", function () {
+          var root = document.getElementById("report-root");
+          if (!root) return;
+          copyText(root.innerText).then(function (ok) {
+            toast(ok ? "Текст отчёта скопирован." : "Скопировать не удалось — выделите текст вручную.");
+          });
+        });
+        document.getElementById("btn-export-csv").addEventListener("click", exportCsv);
+        document.getElementById("btn-export-json").addEventListener("click", exportJson);
 
         document.getElementById("btn-full-report").addEventListener("click", function () {
           paywall("report");
@@ -2575,27 +3705,85 @@
 
         document.getElementById("btn-recalc").addEventListener("click", function () {
           var a = analyze(state.games);
-          var ok = safeSave({ hours: a.total, savedAt: new Date().toISOString() });
+          var ok = saveSnapshot(a);
           renderMonthly(a);
           toast(ok ? "Точка отсчёта сохранена. Следующий визит покажет разницу." : "Хранилище недоступно — разницу сохранить нельзя, но страница пересчитана.");
         });
 
-        document.getElementById("btn-friend").addEventListener("click", function () {
+        function friendFlow() {
           var input = document.getElementById("friend-url");
           var parsed = parseSteam(input.value);
+          var sub = document.getElementById("cmp-friend-sub");
+          var verdict = document.getElementById("compare-verdict");
           if (!parsed.ok) {
             toast(parsed.error);
             input.setAttribute("aria-invalid", "true");
             return;
           }
           input.setAttribute("aria-invalid", "false");
-          state.friend = { games: generateLibrary(parsed), label: parsed.label };
-          renderCompare(analyze(state.games));
-          document.getElementById("compare-verdict").insertAdjacentHTML("beforeend",
-            ' <span class="hint">Друг: ' + escapeHtml(parsed.label) + ". Демо-данные по seed.</span>");
+          verdict.textContent = "";
+          if (forceDemo) {
+            state.friend = { games: generateLibrary(parsed), label: parsed.label, demo: true };
+            renderCompare(analyze(state.games));
+            verdict.insertAdjacentHTML("beforeend", ' <span class="hint">Друг: ' + escapeHtml(parsed.label) + ". Демо-данные по seed.</span>");
+            return;
+          }
+          var btn = document.getElementById("btn-friend");
+          btn.disabled = true;
+          sub.textContent = "Запрашиваю библиотеку друга…";
+          document.getElementById("cmp-friend").textContent = "…";
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+          fetch("/api/library", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ profile: input.value }),
+            signal: ctrl ? ctrl.signal : undefined
+          })
+            .then(function (res) {
+              return res.json().then(function (data) { return { status: res.status, data: data }; });
+            })
+            .then(function (out) {
+              if (timer) clearTimeout(timer);
+              btn.disabled = false;
+              if (out.status === 200 && out.data && out.data.ok) {
+                var conv = payloadToGames(out.data);
+                var fLabel = (conv.player && conv.player.persona) || parsed.label;
+                state.friend = { games: conv.games, label: fLabel, demo: false };
+                renderCompare(analyze(state.games));
+                verdict.insertAdjacentHTML("beforeend", ' <span class="hint">Друг: ' + escapeHtml(fLabel) + " · библиотека из Steam API.</span>");
+                return;
+              }
+              var reason = (out.data && out.data.error) || "unknown";
+              if (reason === "steam_key_missing" || out.status === 404 || out.status === 501) {
+                state.friend = { games: generateLibrary(parsed), label: parsed.label, demo: true };
+                renderCompare(analyze(state.games));
+                verdict.insertAdjacentHTML("beforeend", ' <span class="hint">Сервер без Steam API — друг показан демо по seed.</span>');
+                return;
+              }
+              document.getElementById("cmp-friend").textContent = "—";
+              sub.textContent = "Вставьте ссылку друга";
+              renderCompare(analyze(state.games));
+              verdict.textContent = (out.data && out.data.hint) || ("Не удалось получить библиотеку друга: " + reason);
+            })
+            .catch(function () {
+              if (timer) clearTimeout(timer);
+              btn.disabled = false;
+              document.getElementById("cmp-friend").textContent = "—";
+              sub.textContent = "Вставьте ссылку друга";
+              verdict.textContent = "Сервер недоступен — библиотеку друга получить не удалось.";
+            });
+        }
+        document.getElementById("btn-friend").addEventListener("click", friendFlow);
+        document.getElementById("friend-url").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") friendFlow();
+        });
+        document.getElementById("friend-url").addEventListener("input", function () {
+          document.getElementById("friend-url").setAttribute("aria-invalid", "false");
         });
 
         document.getElementById("btn-restart").addEventListener("click", function () {
+          document.body.classList.remove("report-open");
           state.games = [];
           state.art = {};
           state.avatarUrl = "";
@@ -2618,11 +3806,20 @@
           if (!btn) return;
           var act = btn.getAttribute("data-do");
           if (act === "close") closeModal();
-          if (act === "print" || act === "print-report" || act === "print-poster") {
+          if (act === "open-social") {
+            closeModal();
+            openShareCard();
+          }
+          if (act === "print-report") {
+            runReport();
+          }
+          if (act === "print") {
             closeModal();
             toast("Открываю печать: выберите «Сохранить как PDF».");
             setTimeout(function () { window.print(); }, 350);
           }
+          if (act === "poster-story") downloadPoster("story");
+          if (act === "poster-wide") downloadPoster("wide");
           if (act === "copy-share") {
             var a = analyze(state.games);
             copyText(makeShareText(a)).then(function (ok) {
@@ -2631,7 +3828,7 @@
           }
           if (act === "deep") {
             closeModal();
-            toast("Демо: глубокая версия открылась бы в боевой сборке.");
+            openDeepCompare();
           }
         });
 
@@ -2647,6 +3844,9 @@
               : "Это демонстрационная версия: на сервере не задан STEAM_API_KEY, поэтому библиотека и часы по ссылке генерируются по seed, и ни один запрос не уходит в Steam. Задайте STEAM_API_KEY в переменных окружения — включится реальный импорт. Обложки — цветные плитки либо Steam CDN/SteamGridDB через прокси.";
           })
           .catch(function () {});
+
+        applyTheme(getTheme());
+        document.documentElement.setAttribute("data-theme", getTheme());
 
         addRow({ title: "", hours: "", date: "" });
         addRow({ title: "", hours: "", date: "" });
